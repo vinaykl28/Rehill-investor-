@@ -445,7 +445,7 @@ export default function Login({ onLogin }: LoginProps) {
             aria-label="Redhill Infra — home"
             className="justify-self-start shrink-0"
           >
-            <Logo className="scale-90 origin-left sm:scale-100" />
+            <Logo />
           </a>
 
           <nav aria-label="Primary" className="hidden md:flex items-center justify-center gap-8 lg:gap-11 justify-self-center">

@@ -12,7 +12,7 @@ export default function Logo({ className = '', light = false }: LogoProps) {
     <img
       src={light ? logoIvory : logoDark}
       alt="Red Hill Infra Pvt Ltd"
-      className={`h-9 sm:h-10 w-auto object-contain select-none ${className}`}
+      className={`h-11 sm:h-14 w-auto object-contain select-none ${className}`}
       draggable={false}
     />
   );
