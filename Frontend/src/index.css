@@ -1,46 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* =====================================================================
-   REDHILL DESIGN SYSTEM — Boutique Architectural Living
-   Inspired by refined architectural typography, warm stone & botanical palette,
-   and subtle cinematic spatial easing.
+   RED HILL INFRA PVT LTD — Official Brand Design System (Page 3 Identity)
+   Signature Ivory (#F6F0D8) · Architectural Black (#191919)
+   Supporting: Soft Ivory (#FAF8F0) · Muted Charcoal (#66645B) · Warm Stone (#DAD5C0)
    ===================================================================== */
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand */
-  --color-redhill-red: #D32F2F;
-  --color-redhill-crimson: #9A181C;
-  --color-redhill-gold: #9B7B38;        /* bronze/gold on light surfaces */
-  --color-redhill-gold-soft: #D5B97B;   /* illuminated gold on dark surfaces */
-  --color-redhill-forest: #2D3E30;      /* botanical forest accent */
-  --color-redhill-botanical: #405B44;   /* deep botanical green */
+  /* Official Brand Tokens */
+  --color-rh-ivory: #F6F0D8;            /* Signature Ivory */
+  --color-rh-soft-ivory: #FAF8F0;       /* Soft Ivory */
+  --color-rh-black: #191919;            /* Architectural Black */
+  --color-rh-muted: #66645B;            /* Muted Charcoal */
+  --color-rh-stone: #DAD5C0;            /* Warm Stone */
+  --color-rh-white: #FFFFFF;            /* White */
+
+  /* Unified Portal & Website Tokens */
+  --color-redhill-red: #191919;         /* Primary brand accent (Architectural Black) */
+  --color-redhill-crimson: #2B2B28;     /* Hover / secondary dark */
+  --color-redhill-gold: #66645B;        /* Muted Charcoal eyebrow & secondary accent */
+  --color-redhill-gold-soft: #DAD5C0;   /* Warm Stone on dark surfaces */
+  --color-redhill-forest: #191919;      /* Architectural Black */
+  --color-redhill-botanical: #2B2B28;   /* Hover dark */
 
   /* Neutrals */
-  --color-redhill-ivory: #F9F8F5;       /* serene natural warm ivory canvas */
-  --color-redhill-sand: #F2EFE9;        /* soft limestone card wells */
-  --color-redhill-sand-deep: #E7E2D8;   /* pressed / hover state */
-  --color-redhill-line: #E8E3D8;        /* subtle architectural hair-lines */
-  --color-redhill-stone: #D7D0C2;       /* stone borders */
-  --color-redhill-muted: #6E685F;       /* elegant warm secondary text */
-  --color-redhill-charcoal: #191A1E;    /* deep charcoal typography */
-  --color-redhill-ink: #111215;         /* cinematic deep slate/ink */
+  --color-redhill-ivory: #FAF8F0;       /* Soft Ivory canvas */
+  --color-redhill-sand: #F6F0D8;        /* Signature Ivory wells & headers */
+  --color-redhill-sand-deep: #ECE5CA;   /* Pressed / hover ivory state */
+  --color-redhill-line: #DAD5C0;        /* Warm Stone architectural hair-lines */
+  --color-redhill-stone: #DAD5C0;       /* Warm Stone borders */
+  --color-redhill-muted: #66645B;       /* Muted Charcoal secondary text */
+  --color-redhill-charcoal: #191919;    /* Architectural Black primary text */
+  --color-redhill-ink: #191919;         /* Architectural Black dark bands */
 
-  /* Public website — architectural editorial palette */
-  --color-rh-ivory: #F7F1EA;            /* warm ivory canvas */
-  --color-rh-botanical: #304B36;        /* botanical green typography */
-  --color-rh-forest: #203A2B;           /* forest green (hover / depth) */
-  --color-rh-champagne: #B79A65;        /* champagne gold — use sparingly */
-  --color-rh-stone: #DDD4C8;            /* soft stone hair-lines */
-  --color-rh-charcoal: #282A27;         /* warm charcoal */
+  /* Public website aliases */
+  --color-rh-botanical: #191919;        /* Primary CTA: Architectural Black */
+  --color-rh-forest: #2E2E2B;           /* Primary CTA hover */
+  --color-rh-champagne: #66645B;        /* Muted Charcoal */
+  --color-rh-charcoal: #191919;         /* Architectural Black */
 
-  /* Legacy aliases (kept so any untouched markup still renders coherently) */
-  --color-redhill-dark: #191A1E;
+  /* Legacy aliases */
+  --color-redhill-dark: #191919;
   --color-redhill-gray: #FFFFFF;
   --color-redhill-surface: #FFFFFF;
-  --color-redhill-panel: #F2EFE9;
+  --color-redhill-panel: #FAF8F0;
 
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
@@ -85,13 +92,17 @@
   }
 
   ::selection {
-    background: var(--color-redhill-red);
-    color: #fff;
+    background: var(--color-rh-black);
+    color: var(--color-rh-ivory);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-redhill-red);
+    outline: 2px solid var(--color-rh-black);
     outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -126,10 +137,10 @@
   @apply text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em];
 }
 .display {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 .tabular { font-variant-numeric: tabular-nums; }
 
@@ -175,31 +186,31 @@
 }
 .card-shadow { box-shadow: 0 16px 36px -20px rgba(17, 18, 21, 0.08); }
 
-/* Dark editorial band, used intentionally (portfolio hero, cinematic strips) */
+/* Dark editorial band, used intentionally (portfolio hero, footer, architectural strips) */
 .band-dark {
-  background: var(--color-redhill-ink);
-  color: #F7F5F0;
+  background: var(--color-rh-black);
+  color: var(--color-rh-ivory);
 }
 
 /* ---------------------------------------------------------------------
-   Public editorial buttons (botanical palette)
+   Public editorial buttons (Architectural Black & Signature Ivory)
    --------------------------------------------------------------------- */
 .btn-botanical, .btn-botanical-outline {
-  @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 lg:px-6 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] whitespace-nowrap shrink-0 cursor-pointer rounded-none;
+  @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 lg:px-6 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] whitespace-nowrap shrink-0 cursor-pointer rounded-xs;
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s var(--ease-cinematic);
 }
 .btn-botanical {
-  background: var(--color-rh-botanical);
+  background: var(--color-rh-black);
   color: var(--color-rh-ivory);
-  border: 1px solid var(--color-rh-botanical);
+  border: 1px solid var(--color-rh-black);
 }
-.btn-botanical:hover { background: var(--color-rh-forest); border-color: var(--color-rh-forest); }
+.btn-botanical:hover { background: var(--color-redhill-crimson); border-color: var(--color-redhill-crimson); }
 .btn-botanical-outline {
   background: transparent;
-  color: var(--color-rh-botanical);
-  border: 1px solid color-mix(in srgb, var(--color-rh-botanical) 45%, transparent);
+  color: var(--color-rh-black);
+  border: 1px solid color-mix(in srgb, var(--color-rh-black) 40%, transparent);
 }
-.btn-botanical-outline:hover { border-color: var(--color-rh-botanical); background: color-mix(in srgb, var(--color-rh-botanical) 5%, transparent); }
+.btn-botanical-outline:hover { border-color: var(--color-rh-black); background: color-mix(in srgb, var(--color-rh-black) 5%, transparent); }
 .btn-botanical:active, .btn-botanical-outline:active { transform: scale(0.985); }
 
 /* ---------------------------------------------------------------------
@@ -211,30 +222,32 @@
 .btn-press:active:not(:disabled), .btn-primary:active:not(:disabled), .btn-dark:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: scale(0.985); }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
-  background: var(--color-rh-botanical);
-  border: 1px solid var(--color-rh-botanical);
+  @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  background: var(--color-rh-black);
+  color: var(--color-rh-ivory);
+  border: 1px solid var(--color-rh-black);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-rh-forest);
-  border-color: var(--color-rh-forest);
+  background: var(--color-redhill-crimson);
+  border-color: var(--color-redhill-crimson);
 }
 
 .btn-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
-  background: var(--color-redhill-charcoal);
-  border: 1px solid var(--color-redhill-charcoal);
+  @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  background: var(--color-rh-black);
+  color: var(--color-rh-ivory);
+  border: 1px solid var(--color-rh-black);
 }
 .btn-dark:hover:not(:disabled) { background: #000; }
 
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer bg-white disabled:opacity-50 disabled:cursor-not-allowed;
-  color: var(--color-redhill-charcoal);
-  border: 1px solid var(--color-redhill-stone);
+  color: var(--color-rh-black);
+  border: 1px solid var(--color-rh-stone);
 }
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--color-redhill-charcoal);
-  background: #FAF8F5;
+  border-color: var(--color-rh-black);
+  background: var(--color-rh-soft-ivory);
 }
 
 /* ---------------------------------------------------------------------
@@ -252,10 +265,10 @@
 }
 .field-icon-left { padding-left: 2.75rem; }
 .field-icon-right { padding-right: 2.75rem; }
-.field::placeholder { color: #A6A095; font-size: 13px; font-weight: 300; }
+.field::placeholder { color: var(--color-rh-muted); opacity: 0.7; font-size: 13px; font-weight: 300; }
 .field:focus {
-  border-color: var(--color-redhill-charcoal);
-  box-shadow: 0 0 0 1px var(--color-redhill-charcoal);
+  border-color: var(--color-rh-black);
+  box-shadow: 0 0 0 1px var(--color-rh-black);
 }
 
 /* ---------------------------------------------------------------------
@@ -264,16 +277,16 @@
 .table-lux { @apply w-full text-sm; border-collapse: separate; border-spacing: 0; }
 .table-lux thead th {
   @apply text-left text-[10px] font-semibold uppercase tracking-[0.18em] px-4 py-3 whitespace-nowrap;
-  color: var(--color-redhill-muted);
-  background: var(--color-redhill-ivory);
-  border-bottom: 1px solid var(--color-redhill-line);
+  color: var(--color-rh-muted);
+  background: var(--color-rh-soft-ivory);
+  border-bottom: 1px solid var(--color-rh-stone);
 }
 .table-lux tbody td {
   @apply px-4 py-3.5 align-middle;
-  border-bottom: 1px solid var(--color-redhill-line);
+  border-bottom: 1px solid var(--color-rh-stone);
 }
 .table-lux tbody tr { transition: background-color 0.2s ease; }
-.table-lux tbody tr:hover { background: #FBF9F5; }
+.table-lux tbody tr:hover { background: var(--color-rh-soft-ivory); }
 .table-lux tbody tr:last-child td { border-bottom: 0; }
 
 /* ---------------------------------------------------------------------

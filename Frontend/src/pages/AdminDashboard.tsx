@@ -846,7 +846,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
                     </thead>
                     <tbody className="divide-y divide-redhill-line">
                       {paginatedAssignments.map((a: any) => (
-                        <tr key={`${a.user_id}-${a.project_id}`} className="hover:bg-[#FBF9F5] transition-colors">
+                        <tr key={`${a.user_id}-${a.project_id}`} className="hover:bg-rh-soft-ivory transition-colors">
                           <td className="px-5 py-3 font-bold text-redhill-charcoal">{a.investor_name}</td>
                           <td className="px-5 py-3 text-stone-700">{a.project_name}</td>
                           <td className="px-5 py-3 font-bold text-redhill-charcoal">{a.contribution || formatCurrency(a.investment_amount)}</td>

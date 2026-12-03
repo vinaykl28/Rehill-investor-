@@ -1501,7 +1501,7 @@ export default function ShowcaseExplore({
                     <div className="space-y-3 pt-2">
                       <button
                         onClick={() => setReferralStep('form')}
-                        className="w-full bg-[#0E3557] hover:bg-[#134470] text-redhill-charcoal font-extrabold py-4 px-6 rounded-2xl text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#0E3557]/40 cursor-pointer hover:scale-[1.02]"
+                        className="btn-primary w-full py-4 px-6 text-sm"
                       >
                         <span>Add a Referral</span>
                         <ChevronRight className="w-4 h-4" />
@@ -1738,7 +1738,7 @@ export default function ShowcaseExplore({
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 30, scale: 0.95 }}
-              className="bg-[#1A1E29] rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto border border-redhill-line text-redhill-charcoal relative shadow-2xl p-6 sm:p-8 space-y-6"
+              className="bg-white rounded-lg max-w-xl w-full max-h-[85vh] overflow-y-auto border border-redhill-line text-redhill-charcoal relative shadow-2xl p-6 sm:p-8 space-y-6"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-redhill-line pb-4">
@@ -1805,11 +1805,10 @@ export default function ShowcaseExplore({
                 </div>
               </div>
 
-              {/* Crimson "Understood" Button */}
-              <div className="pt-2">
+                <div className="pt-2">
                 <button
                   onClick={() => setShowTermsModal(false)}
-                  className="w-full bg-[#C2182B] hover:bg-[#A01423] text-redhill-charcoal font-extrabold py-3.5 px-6 rounded-2xl text-xs sm:text-sm transition-all shadow-xl  cursor-pointer"
+                  className="btn-primary w-full py-3.5 px-6 text-xs sm:text-sm"
                 >
                   Understood
                 </button>

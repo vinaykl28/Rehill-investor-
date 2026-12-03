@@ -275,7 +275,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
     try {
       const canvas = await html2canvas(element, {
         scale: 2,
-        backgroundColor: '#F7F4EE',
+        backgroundColor: '#FAF8F0',
         useCORS: true
       });
 
@@ -899,30 +899,30 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
               <div className="h-[320px] w-full pt-4 min-w-0">
                 <ResponsiveContainer width="100%" height={320}>
                   <BarChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="2 4" stroke="#E3DCCF" vertical={false} />
+                    <CartesianGrid strokeDasharray="2 4" stroke="#DAD5C0" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      stroke="#716C63"
+                      stroke="#66645B"
                       fontSize={12}
                       tickLine={false}
-                      axisLine={{ stroke: '#E3DCCF' }}
+                      axisLine={{ stroke: '#DAD5C0' }}
                     />
                     <YAxis
-                      stroke="#716C63"
+                      stroke="#66645B"
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
                       tickFormatter={(value) => `₹${(value / 10000000).toFixed(1)}Cr`}
                     />
                     <Tooltip
-                      cursor={{ fill: '#F7F4EE' }}
-                      contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #E3DCCF', borderRadius: '8px', color: '#1D1E22' }}
-                      itemStyle={{ color: '#1D1E22' }}
+                      cursor={{ fill: '#FAF8F0' }}
+                      contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid #DAD5C0', borderRadius: '4px', color: '#191919' }}
+                      itemStyle={{ color: '#191919' }}
                       formatter={(value: any) => formatCurrency(Number(value) || 0)}
                     />
-                    <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', color: '#716C63', paddingTop: '12px' }} />
-                    <Bar dataKey="Investment" name="Invested Capital" fill="#1D1E22" radius={[3, 3, 0, 0]} maxBarSize={42} />
-                    <Bar dataKey="Value" name="Current Valuation" fill="#A6803F" radius={[3, 3, 0, 0]} maxBarSize={42} />
+                    <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', color: '#66645B', paddingTop: '12px' }} />
+                    <Bar dataKey="Investment" name="Invested Capital" fill="#191919" radius={[3, 3, 0, 0]} maxBarSize={42} />
+                    <Bar dataKey="Value" name="Current Valuation" fill="#66645B" radius={[3, 3, 0, 0]} maxBarSize={42} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

@@ -434,7 +434,7 @@ export default function Login({ onLogin }: LoginProps) {
       {/* ================================================================ */}
       <header
         className={`fixed top-0 inset-x-0 z-40 bg-rh-ivory/95 backdrop-blur-sm border-b transition-shadow duration-300 ${
-          scrolled ? 'border-rh-stone shadow-[0_8px_24px_-20px_rgba(32,58,43,0.35)]' : 'border-rh-stone/60'
+          scrolled ? 'border-rh-stone shadow-[0_8px_24px_-20px_rgba(25,25,25,0.22)]' : 'border-rh-stone/70'
         }`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
@@ -744,7 +744,7 @@ export default function Login({ onLogin }: LoginProps) {
             
             {/* Left Column: Architectural Photography (Occupying ~55% content width on desktop) */}
             <Reveal className="lg:col-span-7 xl:col-span-7 relative z-10">
-              <div className="relative aspect-[4/3] rounded-xs overflow-hidden border border-rh-botanical/15 shadow-[0_24px_60px_-24px_rgba(48,75,54,0.18)] group bg-[#EDE4D8]">
+              <div className="relative aspect-[4/3] rounded-xs overflow-hidden border border-rh-stone shadow-[0_24px_60px_-24px_rgba(25,25,25,0.14)] group bg-rh-soft-ivory">
                 <picture className="block w-full h-full">
                   <source
                     type="image/avif"
@@ -768,7 +768,7 @@ export default function Login({ onLogin }: LoginProps) {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1F3124]/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-rh-black/75 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-xs text-white/95 flex items-center justify-between border-t border-white/20 pt-3 sm:pt-3.5 backdrop-blur-xs">
                   <span className="uppercase tracking-[0.2em] font-medium text-[10px] sm:text-[11px]">Boutique High-Rise Living</span>
                   <span className="text-white/80 font-light text-[10px] sm:text-[11px]">12+ Storeys · Bengaluru</span>
@@ -823,7 +823,7 @@ export default function Login({ onLogin }: LoginProps) {
         <div className="page-container">
           <div className="overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-rh-stone bg-white">
             {/* Left Column: Moody Blue-Hour Architectural Imagery + Welcome Editorial Presentation */}
-            <div className="lg:col-span-6 relative min-h-[320px] sm:min-h-[380px] lg:min-h-[620px] flex flex-col justify-between p-6 sm:p-10 lg:p-12 text-white bg-[#0B1118] overflow-hidden">
+            <div className="lg:col-span-6 relative min-h-[320px] sm:min-h-[380px] lg:min-h-[620px] flex flex-col justify-between p-6 sm:p-10 lg:p-12 text-white bg-rh-black overflow-hidden">
               <picture className="absolute inset-0 block w-full h-full">
                 <source
                   type="image/avif"
@@ -847,19 +847,19 @@ export default function Login({ onLogin }: LoginProps) {
                   className="w-full h-full object-cover object-center"
                 />
               </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090E14]/92 via-[#0C131B]/60 to-[#090E14]/45" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#090E14]/45 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-rh-black/90 via-rh-black/55 to-rh-black/40" />
+              <div className="absolute inset-0 bg-gradient-to-r from-rh-black/40 via-transparent to-transparent" />
 
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <Logo light />
-                <span className="eyebrow text-[#E3CFA3] border border-white/30 bg-rh-forest/40 px-2.5 sm:px-3 py-1 rounded-xs text-[10px] sm:text-xs">
+                <span className="eyebrow text-rh-stone border border-white/25 bg-rh-black/50 px-2.5 sm:px-3 py-1 rounded-xs text-[10px] sm:text-xs">
                   Bengaluru
                 </span>
               </div>
 
               <div className="relative z-10 space-y-3 sm:space-y-5 my-auto py-5 sm:py-8">
-                <p className="eyebrow text-[#E3CFA3] flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs">
-                  <span className="w-6 sm:w-8 h-px bg-[#E3CFA3]" />
+                <p className="eyebrow text-rh-stone flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs">
+                  <span className="w-6 sm:w-8 h-px bg-rh-stone" />
                   02 — Private Investor Portal
                 </p>
                 <h2 className="font-serif text-[clamp(1.5rem,2.8vw,2.75rem)] text-white font-normal leading-[1.12]">
@@ -872,15 +872,15 @@ export default function Login({ onLogin }: LoginProps) {
 
               <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 sm:pt-6 border-t border-white/20 text-xs">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#E3CFA3]">Developments</p>
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Developments</p>
                   <p className="text-white font-medium text-sm mt-0.5">2 – 5 Acres</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#E3CFA3]">Architecture</p>
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Architecture</p>
                   <p className="text-white font-medium text-sm mt-0.5">12+ Storeys</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#E3CFA3]">Support</p>
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Support</p>
                   <p className="text-white font-medium text-sm mt-0.5">Relationship Desk</p>
                 </div>
               </div>
@@ -942,11 +942,11 @@ export default function Login({ onLogin }: LoginProps) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-rh-ivory border-t border-rh-stone py-8" style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}>
+      <footer className="bg-rh-black text-rh-ivory border-t border-rh-black py-10" style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}>
         <div className="page-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <Logo />
-          <p className="text-xs text-redhill-muted">
-            © {new Date().getFullYear()} Redhill Infra Pvt Ltd. Contemporary Boutique High-Rise Living · Bengaluru, India.
+          <Logo light />
+          <p className="text-xs text-rh-stone">
+            © {new Date().getFullYear()} Red Hill Infra Pvt Ltd. Contemporary Boutique Residential Developments · Bengaluru, India.
           </p>
         </div>
       </footer>

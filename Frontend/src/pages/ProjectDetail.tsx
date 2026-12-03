@@ -342,7 +342,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                 );
               })()}
 
-              <div className="bg-[#FAF8F5] border border-redhill-line rounded-xs grid grid-cols-3 divide-x divide-redhill-line">
+              <div className="bg-rh-soft-ivory border border-redhill-line rounded-xs grid grid-cols-3 divide-x divide-redhill-line">
                 <div className="px-2.5 sm:px-4 py-2.5 sm:py-3">
                   <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-redhill-muted truncate">Milestones</p>
                   <p className="font-serif text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">

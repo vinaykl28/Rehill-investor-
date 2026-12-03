@@ -216,7 +216,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
       {/* ================================================================= */}
       <main className="flex-1 flex flex-col min-h-screen relative min-w-0">
         {!sidebarContent && (
-          <header className="bg-white/95 backdrop-blur-md border-b border-redhill-line sticky top-0 z-40">
+          <header className="bg-rh-ivory/95 backdrop-blur-md border-b border-redhill-line sticky top-0 z-40">
             <div className="page-container h-16 md:h-[76px] grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
               <Link to={isInvestor ? '/dashboard' : '/admin'} aria-label="Redhill Infra — portal home" className="justify-self-start shrink-0">
                 <Logo />
