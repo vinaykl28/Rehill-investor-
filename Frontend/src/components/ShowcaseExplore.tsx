@@ -1276,30 +1276,30 @@ export default function ShowcaseExplore({
               initial={{ opacity: 0, scale: 0.96, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 15 }}
-              className="bg-white rounded-3xl max-w-2xl w-full border border-redhill-line text-redhill-charcoal relative shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]"
+              className="bg-white rounded-md max-w-2xl w-full border border-redhill-line text-redhill-charcoal relative shadow-xl overflow-hidden my-auto flex flex-col max-h-[92vh]"
             >
               {/* Hub Sticky Top Header Navigation */}
-              <div className="px-6 py-4 border-b border-redhill-line bg-redhill-sand-deep backdrop-blur flex items-center justify-between shrink-0">
+              <div className="px-6 py-4 border-b border-redhill-line bg-rh-ivory flex items-center justify-between shrink-0">
                 <button
                   onClick={handleBackStep}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-redhill-sand/70 hover:bg-redhill-sand text-xs font-bold text-redhill-charcoal transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-white hover:bg-rh-soft-ivory border border-redhill-line text-xs font-medium text-redhill-charcoal transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="w-4 h-4 text-redhill-red" />
+                  <ArrowLeft className="w-4 h-4 text-redhill-charcoal" />
                   <span>Back</span>
                 </button>
 
                 <div className="flex items-center gap-2">
                   <Logo className="scale-85" />
-                  <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest font-black text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                  <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest font-medium text-redhill-charcoal bg-white px-2 py-0.5 rounded-xs border border-redhill-line">
                     Referral Circle
                   </span>
                 </div>
 
                 <button
                   onClick={() => setIsReferralHubOpen(false)}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-redhill-sand/70 hover:bg-redhill-sand text-xs font-bold text-redhill-charcoal transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs bg-white hover:bg-rh-soft-ivory border border-redhill-line text-xs font-medium text-redhill-charcoal transition-colors cursor-pointer"
                 >
-                  <Home className="w-3.5 h-3.5 text-amber-700" />
+                  <Home className="w-3.5 h-3.5 text-redhill-charcoal" />
                   <span>Home</span>
                 </button>
               </div>
@@ -1317,10 +1317,10 @@ export default function ShowcaseExplore({
                     className="space-y-6 text-center py-4"
                   >
                     <div className="space-y-2">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-redhill-red bg-redhill-red/10 px-3 py-1 rounded-full border border-redhill-red/20">
+                      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-redhill-muted bg-rh-soft-ivory px-3 py-1 rounded-xs border border-redhill-line">
                         Step 1 of 3
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-redhill-charcoal tracking-tight font-serif pt-1">
+                      <h3 className="text-2xl sm:text-3xl font-medium text-redhill-charcoal tracking-tight font-serif pt-1">
                         What describes you the best?
                       </h3>
                       <p className="text-xs sm:text-sm text-redhill-muted max-w-md mx-auto">
@@ -1328,18 +1328,18 @@ export default function ShowcaseExplore({
                       </p>
                     </div>
 
-                    {/* Persona Options (Inspired by Screenshot 1 with Redhill Theme) */}
+                    {/* Persona Options */}
                     <div className="space-y-3.5 max-w-lg mx-auto pt-2">
                       <button
                         onClick={() => handleSelectPersona('investor')}
-                        className="w-full text-left p-5 rounded-2xl bg-[#FBF9F5] hover:bg-redhill-sand border border-redhill-line hover:border-amber-500/50 transition-all duration-300 group flex items-center justify-between shadow-lg cursor-pointer hover:scale-[1.02]"
+                        className="w-full text-left p-5 rounded-md bg-rh-soft-ivory hover:bg-rh-ivory border border-redhill-line hover:border-redhill-charcoal transition-colors duration-200 group flex items-center justify-between cursor-pointer"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-gray-950 transition-colors">
-                            <Building2 className="w-6 h-6" />
+                          <div className="w-11 h-11 rounded-xs bg-white border border-redhill-line text-redhill-charcoal flex items-center justify-center shrink-0 group-hover:bg-rh-black group-hover:text-rh-ivory transition-colors">
+                            <Building2 className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-sm sm:text-base font-bold text-redhill-charcoal group-hover:text-amber-700 transition-colors">
+                            <h4 className="text-sm sm:text-base font-medium text-redhill-charcoal">
                               I am an Existing Customer / Investor
                             </h4>
                             <p className="text-xs text-redhill-muted mt-0.5">
@@ -1347,19 +1347,19 @@ export default function ShowcaseExplore({
                             </p>
                           </div>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-stone-500 group-hover:text-amber-700 group-hover:translate-x-1 transition-all shrink-0" />
+                        <ChevronRight className="w-5 h-5 text-redhill-muted group-hover:text-redhill-charcoal group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
 
                       <button
                         onClick={() => handleSelectPersona('new_customer')}
-                        className="w-full text-left p-5 rounded-2xl bg-[#FBF9F5] hover:bg-redhill-sand border border-redhill-line hover:border-redhill-red/50 transition-all duration-300 group flex items-center justify-between shadow-lg cursor-pointer hover:scale-[1.02]"
+                        className="w-full text-left p-5 rounded-md bg-rh-soft-ivory hover:bg-rh-ivory border border-redhill-line hover:border-redhill-charcoal transition-colors duration-200 group flex items-center justify-between cursor-pointer"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-redhill-red/10 border border-redhill-red/20 text-redhill-red flex items-center justify-center shrink-0 group-hover:bg-redhill-red group-hover:text-white transition-colors">
-                            <Users className="w-6 h-6" />
+                          <div className="w-11 h-11 rounded-xs bg-white border border-redhill-line text-redhill-charcoal flex items-center justify-center shrink-0 group-hover:bg-rh-black group-hover:text-rh-ivory transition-colors">
+                            <Users className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-sm sm:text-base font-bold text-redhill-charcoal group-hover:text-red-700 transition-colors">
+                            <h4 className="text-sm sm:text-base font-medium text-redhill-charcoal">
                               I am not a booked Customer of Redhill
                             </h4>
                             <p className="text-xs text-redhill-muted mt-0.5">
@@ -1367,19 +1367,19 @@ export default function ShowcaseExplore({
                             </p>
                           </div>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-stone-500 group-hover:text-redhill-red group-hover:translate-x-1 transition-all shrink-0" />
+                        <ChevronRight className="w-5 h-5 text-redhill-muted group-hover:text-redhill-charcoal group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
 
                       <button
                         onClick={() => handleSelectPersona('employee')}
-                        className="w-full text-left p-5 rounded-2xl bg-[#FBF9F5] hover:bg-redhill-sand border border-redhill-line hover:border-emerald-500/50 transition-all duration-300 group flex items-center justify-between shadow-lg cursor-pointer hover:scale-[1.02]"
+                        className="w-full text-left p-5 rounded-md bg-rh-soft-ivory hover:bg-rh-ivory border border-redhill-line hover:border-redhill-charcoal transition-colors duration-200 group flex items-center justify-between cursor-pointer"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-500 group-hover:text-gray-950 transition-colors">
-                            <Briefcase className="w-6 h-6" />
+                          <div className="w-11 h-11 rounded-xs bg-white border border-redhill-line text-redhill-charcoal flex items-center justify-center shrink-0 group-hover:bg-rh-black group-hover:text-rh-ivory transition-colors">
+                            <Briefcase className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-sm sm:text-base font-bold text-redhill-charcoal group-hover:text-emerald-700 transition-colors">
+                            <h4 className="text-sm sm:text-base font-medium text-redhill-charcoal">
                               I am an Employee / Channel Partner
                             </h4>
                             <p className="text-xs text-redhill-muted mt-0.5">
@@ -1387,7 +1387,7 @@ export default function ShowcaseExplore({
                             </p>
                           </div>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-stone-500 group-hover:text-emerald-700 group-hover:translate-x-1 transition-all shrink-0" />
+                        <ChevronRight className="w-5 h-5 text-redhill-muted group-hover:text-redhill-charcoal group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     </div>
                   </motion.div>

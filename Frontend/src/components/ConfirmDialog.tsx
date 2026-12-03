@@ -41,32 +41,32 @@ export default function ConfirmDialog({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="relative bg-white border border-redhill-line rounded-2xl w-full max-w-md p-8 shadow-[0_20px_60px_rgba(0,0,0,0.6)] text-redhill-charcoal"
+            className="relative bg-white border border-redhill-line rounded-md w-full max-w-md p-7 shadow-xl text-redhill-charcoal"
           >
             {/* Close button */}
             <button
               onClick={onCancel}
-              className="absolute top-4 right-4 p-1.5 text-stone-500 hover:text-stone-700 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 text-redhill-muted hover:text-redhill-charcoal transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* Icon */}
-            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${isDanger ? 'bg-red-500/10' : 'bg-amber-500/10'}`}>
+            <div className={`w-12 h-12 rounded-md flex items-center justify-center mb-5 ${isDanger ? 'bg-red-50 border border-red-200' : 'bg-rh-soft-ivory border border-redhill-line'}`}>
               {isDanger ? (
-                <Trash2 className="w-7 h-7 text-red-700" />
+                <Trash2 className="w-5 h-5 text-red-700" />
               ) : (
-                <AlertTriangle className="w-7 h-7 text-amber-700" />
+                <AlertTriangle className="w-5 h-5 text-redhill-charcoal" />
               )}
             </div>
 
             {/* Content */}
-            <h2 className="text-xl font-bold text-redhill-charcoal mb-2 font-serif">{title}</h2>
+            <h2 className="text-xl font-medium text-redhill-charcoal mb-2 font-serif">{title}</h2>
             <p className="text-sm text-redhill-muted leading-relaxed mb-6">{message}</p>
 
-            <div className="bg-[#FBF9F5] border border-redhill-line rounded-xl px-4 py-3 mb-6">
-              <p className="text-xs text-stone-500 font-medium">
-                ⚠️ This action cannot be undone.
+            <div className="bg-rh-soft-ivory border border-redhill-line rounded-xs px-4 py-3 mb-6">
+              <p className="text-xs text-redhill-muted font-medium">
+                This action cannot be undone.
               </p>
             </div>
 
@@ -74,16 +74,16 @@ export default function ConfirmDialog({
             <div className="flex gap-3">
               <button
                 onClick={onCancel}
-                className="flex-1 py-3 font-bold text-redhill-muted hover:bg-redhill-sand/70 rounded-xl transition-all cursor-pointer border border-redhill-line"
+                className="btn-secondary flex-1 py-3"
               >
                 {cancelLabel}
               </button>
               <button
                 onClick={onConfirm}
-                className={`flex-1 py-3 font-bold rounded-xl transition-all cursor-pointer shadow-lg ${
+                className={`flex-1 py-3 text-xs font-medium uppercase tracking-[0.14em] rounded-xs transition-colors cursor-pointer ${
                   isDanger
-                    ? 'bg-red-600 hover:bg-red-700 text-white shadow-red-600/20'
-                    : 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20'
+                    ? 'bg-red-700 hover:bg-red-800 text-white'
+                    : 'bg-rh-black hover:bg-redhill-crimson text-rh-ivory'
                 }`}
               >
                 {confirmLabel}
