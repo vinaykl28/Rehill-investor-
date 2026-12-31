@@ -642,11 +642,11 @@ export default function Login({ onLogin }: LoginProps) {
       {/* ================================================================ */}
       {/* 01 — ABOUT RED HILL INFRA (Editorial Architecture & Philosophy)    */}
       {/* ================================================================ */}
-      <section id="about" className="relative bg-rh-ivory text-rh-black py-16 sm:py-24 lg:py-32 border-b border-rh-champagne/30">
+      <section id="about" className="relative bg-rh-ivory text-rh-black py-16 sm:py-24 lg:py-28 border-b border-rh-champagne/35">
         <div className="page-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            {/* Left: Editorial Intro & Architectural Vertical Lines */}
-            <div className="lg:col-span-5 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left: Editorial Intro */}
+            <div className="lg:col-span-5">
               <Reveal>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-8 h-px bg-rh-champagne" aria-hidden="true" />
@@ -657,23 +657,16 @@ export default function Login({ onLogin }: LoginProps) {
                 <h2 className="font-serif text-[clamp(2.25rem,3.4vw,3.15rem)] font-light text-rh-black leading-[1.1] tracking-[-0.015em]">
                   Contemporary residential communities, transparently developed.
                 </h2>
-                <p className="mt-5 text-[16px] sm:text-[17px] text-rh-muted leading-[1.7] font-light">
+                <p className="mt-5 text-[16px] sm:text-[17px] text-rh-black/75 leading-[1.7] font-light">
                   Red Hill Infra Pvt Ltd is a Bengaluru-based real estate developer focused on boutique residential communities built around enduring materials, natural light and accountable execution.
                 </p>
               </Reveal>
-
-              {/* Subtle architectural line motif echoing official logo */}
-              <div className="pt-4 flex items-end gap-1.5 h-10 opacity-35" aria-hidden="true">
-                {[38, 52, 66, 82, 100, 88, 72, 58].map((h, idx) => (
-                  <span key={idx} className="w-[2px] bg-rh-forest" style={{ height: `${h}%` }} />
-                ))}
-              </div>
             </div>
 
-            {/* Right: Architectural Photography & Verified Transparency Pillars */}
-            <div className="lg:col-span-7 space-y-10">
+            {/* Right: Crisp Architectural Photography */}
+            <div className="lg:col-span-7">
               <Reveal>
-                <div className="relative aspect-[16/10] overflow-hidden border border-rh-champagne/40 bg-rh-soft-ivory">
+                <div className="relative aspect-[16/10] overflow-hidden border border-rh-champagne/45 bg-rh-soft-ivory">
                   <picture className="block w-full h-full">
                     <source
                       type="image/avif"
@@ -694,29 +687,35 @@ export default function Login({ onLogin }: LoginProps) {
                       alt="Curved travertine and timber-soffit residential development with landscaped courtyard in Bengaluru"
                       loading="lazy"
                       decoding="async"
+                      style={{ filter: 'contrast(1.06) saturate(1.08)' }}
                       className="w-full h-full object-cover"
                     />
                   </picture>
-                  <span className="absolute right-4 bottom-4 text-[10px] uppercase tracking-[0.2em] text-white/80 bg-rh-forest/65 px-2.5 py-1 border border-white/15">
+                  <span className="absolute right-4 bottom-4 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
                     Conceptual Render
                   </span>
                 </div>
               </Reveal>
+            </div>
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-rh-champagne/40 pt-8">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-rh-champagne font-medium mb-2">Development Philosophy</p>
-                  <p className="text-[15px] text-rh-black/80 leading-relaxed font-light">
-                    Every project pairs clean contemporary architecture with landscaped open courts, thoughtful spatial planning and statutory clarity from land title through handover.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-rh-champagne font-medium mb-2">Investor Stewardship</p>
-                  <p className="text-[15px] text-rh-black/80 leading-relaxed font-light">
-                    Registered investors receive direct portal access to allotted square footage, audited capital ledger entries, construction milestones and project documentation.
-                  </p>
-                </div>
-              </div>
+          {/* Full-width Editorial Pillars Row (Balanced whitespace & sharp contrast) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 border-t border-rh-champagne/45 pt-10 mt-12 sm:mt-14">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#0C2321] font-semibold mb-2.5">
+                Development Philosophy
+              </p>
+              <p className="text-[15px] text-rh-black/80 leading-[1.7] font-light max-w-xl">
+                Every project pairs clean contemporary architecture with landscaped open courts, thoughtful spatial planning and statutory clarity from land title through handover.
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#0C2321] font-semibold mb-2.5">
+                Investor Stewardship
+              </p>
+              <p className="text-[15px] text-rh-black/80 leading-[1.7] font-light max-w-xl">
+                Registered investors receive direct portal access to allotted square footage, audited capital ledger entries, construction milestones and project documentation.
+              </p>
             </div>
           </div>
         </div>
