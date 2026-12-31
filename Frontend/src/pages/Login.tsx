@@ -389,22 +389,29 @@ export default function Login({ onLogin }: LoginProps) {
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 text-rh-black ${
           scrolled
-            ? 'bg-rh-ivory/95 backdrop-blur-md border-b border-rh-champagne/35 shadow-[0_8px_24px_-20px_rgba(1,35,34,0.16)]'
-            : 'bg-gradient-to-b from-[#F6F0D8]/80 via-[#F6F0D8]/40 to-transparent border-b border-transparent'
+            ? 'bg-rh-ivory/95 backdrop-blur-md shadow-[0_8px_24px_-20px_rgba(12,35,33,0.16)]'
+            : ''
         }`}
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+        style={{
+          paddingTop: 'env(safe-area-inset-top)',
+          ...(scrolled
+            ? {}
+            : {
+                minHeight: '110px',
+                background: 'linear-gradient(to bottom, rgba(244, 240, 226, 0.5) 0%, rgba(244, 240, 226, 0) 100%)',
+              }),
+        }}
       >
         <div className="page-container h-16 sm:h-20 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <div className="justify-self-start flex items-center gap-5 shrink-0">
+          <div className="justify-self-start flex items-center shrink-0">
             <a
               href="#top"
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }}
               aria-label="Red Hill Infra — home"
-              className="shrink-0"
+              className="shrink-0 focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-4"
             >
               <Logo variant="dark" />
             </a>
-            <span className="hidden md:block h-7 w-px bg-rh-black/20" aria-hidden="true" />
           </div>
 
           <nav aria-label="Primary" className="hidden md:flex items-center justify-center gap-10 lg:gap-12 justify-self-center">
@@ -414,10 +421,10 @@ export default function Login({ onLogin }: LoginProps) {
                 href={`#${link.id}`}
                 onClick={(e) => { e.preventDefault(); scrollToSection(link.id); }}
                 aria-current={activeSection === link.id ? 'true' : undefined}
-                className={`nav-link text-[14px] tracking-[0.03em] whitespace-nowrap transition-colors duration-300 ${
+                className={`nav-link text-[14px] tracking-[0.03em] whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-4 ${
                   activeSection === link.id
-                    ? 'text-rh-forest font-semibold'
-                    : 'text-rh-black/80 hover:text-rh-forest font-medium'
+                    ? 'text-[#0C2321] font-semibold'
+                    : 'text-rh-black/85 hover:text-[#0C2321] font-medium'
                 }`}
               >
                 {link.label}
@@ -429,7 +436,7 @@ export default function Login({ onLogin }: LoginProps) {
             <button
               type="button"
               onClick={() => openAccessDrawer('login')}
-              className="hidden sm:inline-flex items-center gap-2 min-h-[42px] px-5 text-[12px] font-medium tracking-[0.08em] bg-rh-forest hover:bg-rh-forest-hover text-rh-ivory transition-colors cursor-pointer whitespace-nowrap rounded-sm"
+              className="hidden sm:inline-flex items-center gap-2 min-h-[42px] px-5 text-[12px] font-medium tracking-[0.06em] bg-[#FAF8F0] hover:bg-[#F6F0D8] text-[#0C2321] border border-[#0C2321] transition-colors cursor-pointer whitespace-nowrap rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
             >
               Investor Access
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -440,7 +447,7 @@ export default function Login({ onLogin }: LoginProps) {
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav"
-              className="md:hidden w-11 h-11 inline-flex items-center justify-center text-rh-black hover:bg-rh-black/5 transition-colors cursor-pointer rounded-sm"
+              className="md:hidden w-11 h-11 inline-flex items-center justify-center text-rh-black hover:bg-rh-black/5 transition-colors cursor-pointer rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -549,7 +556,7 @@ export default function Login({ onLogin }: LoginProps) {
       {/* ================================================================ */}
       {/* FULL-VIEWPORT ARCHITECTURAL EDITORIAL HERO                        */}
       {/* ================================================================ */}
-      <section id="top" className="relative min-h-[100dvh] w-full flex items-center overflow-hidden bg-rh-ivory text-rh-black">
+      <section id="top" className="relative min-h-[100dvh] w-full flex items-start lg:items-center overflow-hidden bg-rh-ivory text-rh-black">
         {/* Full-bleed edge-to-edge architectural photography */}
         <div className="absolute inset-0">
           <img
@@ -558,27 +565,37 @@ export default function Login({ onLogin }: LoginProps) {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-[70%_center] lg:object-right select-none"
+            style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+            className="w-full h-full object-cover object-[72%_bottom] lg:object-right select-none"
           />
-          {/* Soft warm-ivory atmospheric fade on the left for crisp dark typography, leaving the architecture on the right bright */}
-          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#F6F0D8]/85 via-[#F6F0D8]/30 to-transparent" />
-          <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#F6F0D8]/85 via-[#F6F0D8]/55 to-[#F6F0D8]/10" />
+          {/* Cream overlay limited strictly to the area behind the text, fading out before the building */}
+          <div
+            className="hidden lg:block absolute inset-0 pointer-events-none"
+            style={{
+              background: 'linear-gradient(90deg, rgba(244, 240, 226, 0.82) 0%, rgba(244, 240, 226, 0.45) 30%, rgba(244, 240, 226, 0) 48%)',
+            }}
+          />
+          <div
+            className="lg:hidden absolute inset-0 pointer-events-none"
+            style={{
+              background: 'linear-gradient(180deg, rgba(244, 240, 226, 0.92) 0%, rgba(244, 240, 226, 0.82) 38%, rgba(244, 240, 226, 0) 62%)',
+            }}
+          />
         </div>
 
         {/* Hero Editorial Content */}
-        <div className="page-container relative z-10 pt-28 pb-20 sm:pt-32 sm:pb-24">
-          <div className="max-w-2xl">
+        <div className="page-container relative z-10 pt-24 pb-20 sm:pt-28 lg:pt-32 lg:pb-24">
+          <div className="max-w-[380px] xl:max-w-[560px]">
             <motion.p
               {...rise(0.05)}
-              className="flex items-center gap-3 text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-rh-black/75 font-medium mb-5 sm:mb-7"
+              className="font-serif text-[19px] sm:text-[22px] xl:text-[24px] font-normal tracking-[0.01em] text-rh-black/85 mb-2.5 sm:mb-4"
             >
-              <span>RED HILL INFRA · BENGALURU</span>
-              <span className="w-10 h-px bg-rh-black/35" aria-hidden="true" />
+              Red Hill Infra, Bengaluru
             </motion.p>
 
             <motion.h1
               {...rise(0.12)}
-              className="font-serif font-normal text-rh-black text-[clamp(2.5rem,4.4vw,4.35rem)] leading-[1.06] tracking-[-0.015em]"
+              className="font-serif font-light text-rh-black text-[clamp(2.45rem,4.7vw,4.375rem)] leading-[1.06] tracking-[-0.015em]"
             >
               Spaces That Inspire.
               <span className="block">Homes That Belong.</span>
@@ -586,26 +603,25 @@ export default function Login({ onLogin }: LoginProps) {
 
             <motion.p
               {...rise(0.22)}
-              className="mt-6 sm:mt-7 text-[16px] sm:text-[17px] leading-[1.65] text-rh-black/80 font-normal max-w-md"
+              className="mt-4 sm:mt-6 text-[15px] sm:text-[16px] xl:text-[17px] leading-[1.6] text-rh-black/85 font-normal max-w-[350px] xl:max-w-md"
             >
               Thoughtfully designed residences and developments where contemporary architecture, nature and everyday comfort come together.
             </motion.p>
 
-            <motion.div {...rise(0.3)} className="mt-8 sm:mt-10">
+            <motion.div {...rise(0.3)} className="mt-7 sm:mt-9">
               <button
                 type="button"
                 onClick={() => openAccessDrawer('login')}
-                className="inline-flex items-center justify-center gap-3 min-h-[50px] px-7 bg-rh-forest hover:bg-rh-forest-hover text-rh-ivory text-[13px] font-medium tracking-[0.06em] rounded-sm transition-colors duration-250 cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center min-h-[50px] px-7 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-[13px] font-medium tracking-[0.06em] rounded-none transition-colors duration-250 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
               >
                 Explore Our Projects
-                <ArrowRight className="w-4 h-4" />
               </button>
             </motion.div>
           </div>
         </div>
 
         {/* Discreet Conceptual Render attribution */}
-        <span className="absolute right-5 bottom-5 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-rh-forest/70 backdrop-blur-xs px-2.5 py-1 rounded-xs">
+        <span className="absolute right-5 bottom-5 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
           Conceptual Render
         </span>
       </section>
