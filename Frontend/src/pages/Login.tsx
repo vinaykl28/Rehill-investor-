@@ -436,7 +436,7 @@ export default function Login({ onLogin }: LoginProps) {
             <button
               type="button"
               onClick={() => openAccessDrawer('login')}
-              className="hidden sm:inline-flex items-center gap-2 min-h-[42px] px-5 text-[12px] font-medium tracking-[0.06em] bg-[#FAF8F0] hover:bg-[#F6F0D8] text-[#0C2321] border border-[#0C2321] transition-colors cursor-pointer whitespace-nowrap rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[42px] px-3 sm:px-5 text-[11px] sm:text-[12px] font-medium tracking-[0.04em] sm:tracking-[0.06em] bg-[#FAF8F0] hover:bg-[#F6F0D8] text-[#0C2321] border border-[#0C2321] transition-colors cursor-pointer whitespace-nowrap rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
             >
               Investor Access
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export default function Login({ onLogin }: LoginProps) {
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav"
-              className="md:hidden w-11 h-11 inline-flex items-center justify-center text-rh-black hover:bg-rh-black/5 transition-colors cursor-pointer rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
+              className="md:hidden w-10 h-10 inline-flex items-center justify-center text-rh-black hover:bg-rh-black/5 transition-colors cursor-pointer rounded-none focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -556,9 +556,9 @@ export default function Login({ onLogin }: LoginProps) {
       {/* ================================================================ */}
       {/* FULL-VIEWPORT ARCHITECTURAL EDITORIAL HERO                        */}
       {/* ================================================================ */}
-      <section id="top" className="relative min-h-[100dvh] w-full flex items-start lg:items-center overflow-hidden bg-rh-ivory text-rh-black">
-        {/* Full-bleed edge-to-edge architectural photography */}
-        <div className="absolute inset-0">
+      <section id="top" className="relative min-h-[100dvh] w-full flex flex-col lg:flex-row lg:items-center overflow-hidden bg-[#F6F0D8] text-rh-black">
+        {/* Desktop full-bleed background photography */}
+        <div className="hidden lg:block absolute inset-0">
           <img
             src="/images/hero-editorial.jpg"
             alt="Contemporary luxury residential terrace in Bengaluru with curved timber soffit, glass pavilion, olive tree and golden-hour skyline"
@@ -566,25 +566,19 @@ export default function Login({ onLogin }: LoginProps) {
             fetchPriority="high"
             decoding="async"
             style={{ filter: 'contrast(1.08) saturate(1.12)' }}
-            className="w-full h-full object-cover object-[72%_bottom] lg:object-right select-none"
+            className="w-full h-full object-cover object-right select-none"
           />
           {/* Cream overlay limited strictly to the area behind the text, fading out before the building */}
           <div
-            className="hidden lg:block absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none"
             style={{
               background: 'linear-gradient(90deg, rgba(244, 240, 226, 0.82) 0%, rgba(244, 240, 226, 0.45) 30%, rgba(244, 240, 226, 0) 48%)',
-            }}
-          />
-          <div
-            className="lg:hidden absolute inset-0 pointer-events-none"
-            style={{
-              background: 'linear-gradient(180deg, rgba(244, 240, 226, 0.92) 0%, rgba(244, 240, 226, 0.82) 38%, rgba(244, 240, 226, 0) 62%)',
             }}
           />
         </div>
 
         {/* Hero Editorial Content */}
-        <div className="page-container relative z-10 pt-24 pb-20 sm:pt-28 lg:pt-32 lg:pb-24">
+        <div className="page-container relative z-10 pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-24">
           <div className="max-w-[380px] xl:max-w-[560px]">
             <motion.p
               {...rise(0.05)}
@@ -608,11 +602,11 @@ export default function Login({ onLogin }: LoginProps) {
               Thoughtfully designed residences and developments where contemporary architecture, nature and everyday comfort come together.
             </motion.p>
 
-            <motion.div {...rise(0.3)} className="mt-7 sm:mt-9">
+            <motion.div {...rise(0.3)} className="mt-6 sm:mt-8 lg:mt-9">
               <button
                 type="button"
                 onClick={() => openAccessDrawer('login')}
-                className="inline-flex items-center justify-center min-h-[50px] px-7 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-[13px] font-medium tracking-[0.06em] rounded-none transition-colors duration-250 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
+                className="inline-flex items-center justify-center min-h-[48px] sm:min-h-[50px] px-7 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-[13px] font-medium tracking-[0.06em] rounded-none transition-colors duration-250 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C2321] focus-visible:outline-offset-2"
               >
                 Explore Our Projects
               </button>
@@ -620,8 +614,27 @@ export default function Login({ onLogin }: LoginProps) {
           </div>
         </div>
 
+        {/* Mobile / Tablet crisp architectural visual below text (zero haze over the building) */}
+        <div className="lg:hidden relative w-full flex-1 min-h-[360px] sm:min-h-[440px]">
+          <img
+            src="/images/hero-editorial.jpg"
+            alt="Contemporary luxury residential terrace in Bengaluru with curved timber soffit, glass pavilion, olive tree and golden-hour skyline"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center] select-none"
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-12 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to bottom, #F6F0D8 0%, rgba(246, 240, 216, 0) 100%)',
+            }}
+          />
+        </div>
+
         {/* Discreet Conceptual Render attribution */}
-        <span className="absolute right-5 bottom-5 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
+        <span className="absolute right-4 bottom-4 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
           Conceptual Render
         </span>
       </section>
