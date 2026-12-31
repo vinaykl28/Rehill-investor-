@@ -19,6 +19,7 @@ import StatusChip from '../components/StatusChip';
 import ShowcaseExplore from '../components/ShowcaseExplore';
 import InteractiveMap from '../components/InteractiveMap';
 import Reveal from '../components/Reveal';
+import AnimatedNumber from '../components/AnimatedNumber';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { apiFetch } from '../api/client';
 import { getAssetUrl } from '../config/env';
@@ -472,21 +473,26 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
             {[
               {
                 label: 'Total Invested Capital',
-                value: formatCurrency(totalInvestment),
+                value: <AnimatedNumber value={totalInvestment} formatter={(n) => formatCurrency(Math.round(n))} />,
                 icon: Wallet,
                 hint: 'Committed principal',
                 accent: false,
               },
               {
                 label: 'Current Portfolio Value',
-                value: formatCurrency(totalMarketValue),
+                value: <AnimatedNumber value={totalMarketValue} formatter={(n) => formatCurrency(Math.round(n))} />,
                 icon: BarChart3,
                 hint: 'Prevailing market valuation',
                 accent: true,
               },
               {
                 label: 'Net Appreciation',
-                value: `${appreciation >= 0 ? '+' : ''}${formatCurrency(appreciation)}`,
+                value: (
+                  <AnimatedNumber
+                    value={appreciation}
+                    formatter={(n) => `${n >= 0 ? '+' : ''}${formatCurrency(Math.round(n))}`}
+                  />
+                ),
                 icon: TrendingUp,
                 hint: `${appreciation >= 0 ? '+' : ''}${appreciationPercent}% over cost basis`,
                 accent: false,
@@ -494,7 +500,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
               },
               {
                 label: 'Allotted Area',
-                value: `${formatNumber(totalSqft)} sqft`,
+                value: <AnimatedNumber value={totalSqft} formatter={(n) => `${formatNumber(Math.round(n))} sqft`} />,
                 icon: Maximize,
                 hint: 'Gross portfolio footprint',
                 accent: false,
@@ -514,8 +520,8 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   stat.accent
-                    ? 'bg-redhill-ink text-white border-redhill-ink shadow-md'
-                    : 'lux-card'
+                    ? 'bg-redhill-ink text-white border-redhill-ink shadow-md transition-transform duration-300 hover:-translate-y-0.5'
+                    : 'lux-card lux-card-hover'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2 sm:mb-3">
