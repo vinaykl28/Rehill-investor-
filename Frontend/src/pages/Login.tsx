@@ -361,7 +361,7 @@ export default function Login({ onLogin }: LoginProps) {
             </div>
           )}
 
-          <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 group">
+          <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-xs font-medium uppercase tracking-[0.14em] rounded-none transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group">
             {loading ? (
               <><Spinner />{authMode === 'login' ? 'Signing In…' : 'Registering…'}</>
             ) : (
@@ -725,11 +725,11 @@ export default function Login({ onLogin }: LoginProps) {
       {/* ================================================================ */}
       {/* 02 — PRIVATE INVESTOR ACCESS                                      */}
       {/* ================================================================ */}
-      <section id="access" className="py-16 sm:py-24 lg:py-28 bg-white">
+      <section id="access" className="py-16 sm:py-24 lg:py-28 bg-[#FAF8F0]">
         <div className="page-container">
-          <div className="overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-rh-champagne/45 bg-white">
+          <div className="overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-rh-champagne/45 bg-white shadow-[0_24px_60px_-32px_rgba(12,35,33,0.12)]">
             {/* Left Column: Deep Forest Green Editorial Presentation */}
-            <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[600px] flex flex-col justify-between p-7 sm:p-10 lg:p-12 text-white bg-rh-forest overflow-hidden">
+            <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[600px] flex flex-col justify-between p-7 sm:p-10 lg:p-12 text-white bg-[#0C2321] overflow-hidden">
               <picture className="absolute inset-0 block w-full h-full">
                 <source
                   type="image/avif"
@@ -750,32 +750,33 @@ export default function Login({ onLogin }: LoginProps) {
                   alt="Architectural twilight view of a contemporary Red Hill residential development in Bengaluru"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center opacity-45"
+                  style={{ filter: 'contrast(1.06) saturate(1.1)' }}
+                  className="w-full h-full object-cover object-center opacity-65"
                 />
               </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#012322]/95 via-[#012322]/75 to-[#012322]/60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C2321]/92 via-[#0C2321]/55 to-[#0C2321]/30" />
 
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <Logo variant="champagne" />
-                <span className="text-[10px] uppercase tracking-[0.2em] text-rh-champagne border border-rh-champagne/40 bg-rh-forest/70 px-3 py-1">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne/90 font-medium">
                   Bengaluru
                 </span>
               </div>
 
               <div className="relative z-10 space-y-4 my-auto py-8">
                 <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-rh-champagne">
-                  <span className="w-8 h-px bg-rh-champagne" aria-hidden="true" />
+                  <span className="w-8 h-px bg-rh-champagne/80" aria-hidden="true" />
                   02 — Private Investor Portal
                 </p>
-                <h2 className="font-serif text-[clamp(1.75rem,3vw,2.75rem)] text-white font-light leading-[1.12]">
+                <h2 className="font-serif text-[clamp(1.85rem,3vw,2.75rem)] text-white font-light leading-[1.12]">
                   Private wealth clarity for every development milestone.
                 </h2>
-                <p className="text-sm text-rh-ivory/85 leading-relaxed max-w-md font-light">
+                <p className="text-sm text-rh-ivory/90 leading-relaxed max-w-md font-light">
                   Sign in with your registered email, phone number or login ID to review your investments, allotted square footage, project milestones and documents.
                 </p>
               </div>
 
-              <div className="relative z-10 pt-5 border-t border-rh-champagne/25 flex items-center justify-between text-xs text-rh-ivory/75">
+              <div className="relative z-10 pt-5 border-t border-rh-champagne/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rh-ivory/80">
                 <span>Private Client Relationship Desk</span>
                 <span className="font-mono text-rh-champagne">invest@redhillinfra.com</span>
               </div>
@@ -786,7 +787,7 @@ export default function Login({ onLogin }: LoginProps) {
               <div className="max-w-md w-full mx-auto">
                 <div className="mb-7">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium mb-2">Investor Access</p>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-rh-black font-normal tracking-tight">
+                  <h3 className="font-serif text-[28px] sm:text-[32px] text-rh-black font-light tracking-tight leading-[1.15]">
                     {panelHeading.title}
                   </h3>
                   <p className="text-sm text-redhill-muted mt-1.5 leading-relaxed">
