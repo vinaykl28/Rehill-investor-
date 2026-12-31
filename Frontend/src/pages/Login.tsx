@@ -646,7 +646,7 @@ export default function Login({ onLogin }: LoginProps) {
               Red Hill Infra, Bengaluru
             </motion.p>
 
-            <div className="min-h-[5.4rem] sm:min-h-[6.6rem] xl:min-h-[9.2rem] overflow-hidden">
+            <div className="min-h-[5.8rem] sm:min-h-[7rem] xl:min-h-[9.8rem] pb-2">
               <AnimatePresence mode="wait">
                 <motion.h1
                   key={activeSlide}
@@ -654,7 +654,7 @@ export default function Login({ onLogin }: LoginProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? undefined : { opacity: 0, y: -14 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-serif font-light text-rh-black text-[clamp(2.45rem,4.7vw,4.375rem)] leading-[1.06] tracking-[-0.015em]"
+                  className="font-serif font-light text-rh-black text-[clamp(2.45rem,4.7vw,4.375rem)] leading-[1.12] tracking-[-0.015em]"
                 >
                   {HERO_HEADLINES[activeSlide].line1}
                   <span className="block">{HERO_HEADLINES[activeSlide].line2}</span>
