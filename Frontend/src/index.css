@@ -1,46 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* =====================================================================
-   RED HILL INFRA PVT LTD — Official Brand Design System (Page 3 Identity)
-   Signature Ivory (#F6F0D8) · Architectural Black (#191919)
-   Supporting: Soft Ivory (#FAF8F0) · Muted Charcoal (#66645B) · Warm Stone (#DAD5C0)
+   RED HILL INFRA PVT LTD — Official Brand Design System (Option-2.pdf)
+   Deep Forest Green (#012322) · Warm Ivory (#F6F0D8) · Champagne (#C6A47E)
+   Deep Plum (#251B2F) · Petrol Blue (#0F4A5A) · Architectural Black (#191919)
    ===================================================================== */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
 
-  /* Official Brand Tokens */
-  --color-rh-ivory: #F6F0D8;            /* Signature Ivory */
+  /* Official Brand Tokens (extracted from Option-2.pdf) */
+  --color-rh-ivory: #F6F0D8;            /* Warm Ivory */
   --color-rh-soft-ivory: #FAF8F0;       /* Soft Ivory */
   --color-rh-black: #191919;            /* Architectural Black */
+  --color-rh-forest: #012322;           /* Deep Forest Green */
+  --color-rh-forest-hover: #023836;     /* Deep Forest Green hover */
+  --color-rh-plum: #251B2F;             /* Deep Plum */
+  --color-rh-petrol: #0F4A5A;           /* Petrol Blue */
+  --color-rh-champagne: #C6A47E;        /* Champagne Accent */
   --color-rh-muted: #66645B;            /* Muted Charcoal */
   --color-rh-stone: #DAD5C0;            /* Warm Stone */
   --color-rh-white: #FFFFFF;            /* White */
 
   /* Unified Portal & Website Tokens */
-  --color-redhill-red: #191919;         /* Primary brand accent (Architectural Black) */
-  --color-redhill-crimson: #2B2B28;     /* Hover / secondary dark */
-  --color-redhill-gold: #66645B;        /* Muted Charcoal eyebrow & secondary accent */
-  --color-redhill-gold-soft: #DAD5C0;   /* Warm Stone on dark surfaces */
-  --color-redhill-forest: #191919;      /* Architectural Black */
-  --color-redhill-botanical: #2B2B28;   /* Hover dark */
+  --color-redhill-red: #012322;         /* Primary brand accent (Deep Forest Green) */
+  --color-redhill-crimson: #023836;     /* Hover Deep Forest Green */
+  --color-redhill-gold: #C6A47E;        /* Champagne Accent */
+  --color-redhill-gold-soft: #FDE1BB;   /* Illuminated Champagne on dark surfaces */
+  --color-redhill-forest: #012322;      /* Deep Forest Green */
+  --color-redhill-botanical: #012322;   /* Deep Forest Green */
 
   /* Neutrals */
   --color-redhill-ivory: #FAF8F0;       /* Soft Ivory canvas */
-  --color-redhill-sand: #F6F0D8;        /* Signature Ivory wells & headers */
+  --color-redhill-sand: #F6F0D8;        /* Warm Ivory surfaces */
   --color-redhill-sand-deep: #ECE5CA;   /* Pressed / hover ivory state */
-  --color-redhill-line: #DAD5C0;        /* Warm Stone architectural hair-lines */
+  --color-redhill-line: #E2DAC4;        /* Subtle warm stone / champagne hair-line */
   --color-redhill-stone: #DAD5C0;       /* Warm Stone borders */
   --color-redhill-muted: #66645B;       /* Muted Charcoal secondary text */
   --color-redhill-charcoal: #191919;    /* Architectural Black primary text */
-  --color-redhill-ink: #191919;         /* Architectural Black dark bands */
+  --color-redhill-ink: #012322;         /* Deep Forest Green dark bands */
 
   /* Public website aliases */
-  --color-rh-botanical: #191919;        /* Primary CTA: Architectural Black */
-  --color-rh-forest: #2E2E2B;           /* Primary CTA hover */
-  --color-rh-champagne: #66645B;        /* Muted Charcoal */
+  --color-rh-botanical: #012322;        /* Primary CTA: Deep Forest Green */
   --color-rh-charcoal: #191919;         /* Architectural Black */
 
   /* Legacy aliases */
@@ -188,29 +191,29 @@
 
 /* Dark editorial band, used intentionally (portfolio hero, footer, architectural strips) */
 .band-dark {
-  background: var(--color-rh-black);
+  background: var(--color-rh-forest);
   color: var(--color-rh-ivory);
 }
 
 /* ---------------------------------------------------------------------
-   Public editorial buttons (Architectural Black & Signature Ivory)
+   Public editorial buttons (Deep Forest Green & Warm Ivory)
    --------------------------------------------------------------------- */
 .btn-botanical, .btn-botanical-outline {
-  @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 lg:px-6 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] whitespace-nowrap shrink-0 cursor-pointer rounded-xs;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s var(--ease-cinematic);
+  @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 lg:px-7 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.14em] whitespace-nowrap shrink-0 cursor-pointer rounded-xs;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-cinematic);
 }
 .btn-botanical {
-  background: var(--color-rh-black);
+  background: var(--color-rh-forest);
   color: var(--color-rh-ivory);
-  border: 1px solid var(--color-rh-black);
+  border: 1px solid var(--color-rh-forest);
 }
-.btn-botanical:hover { background: var(--color-redhill-crimson); border-color: var(--color-redhill-crimson); }
+.btn-botanical:hover { background: var(--color-rh-forest-hover); border-color: var(--color-rh-forest-hover); }
 .btn-botanical-outline {
   background: transparent;
-  color: var(--color-rh-black);
-  border: 1px solid color-mix(in srgb, var(--color-rh-black) 40%, transparent);
+  color: var(--color-rh-forest);
+  border: 1px solid color-mix(in srgb, var(--color-rh-forest) 45%, transparent);
 }
-.btn-botanical-outline:hover { border-color: var(--color-rh-black); background: color-mix(in srgb, var(--color-rh-black) 5%, transparent); }
+.btn-botanical-outline:hover { border-color: var(--color-rh-forest); background: color-mix(in srgb, var(--color-rh-forest) 6%, transparent); }
 .btn-botanical:active, .btn-botanical-outline:active { transform: scale(0.985); }
 
 /* ---------------------------------------------------------------------
@@ -223,22 +226,22 @@
 
 .btn-primary {
   @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
-  background: var(--color-rh-black);
+  background: var(--color-rh-forest);
   color: var(--color-rh-ivory);
-  border: 1px solid var(--color-rh-black);
+  border: 1px solid var(--color-rh-forest);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-redhill-crimson);
-  border-color: var(--color-redhill-crimson);
+  background: var(--color-rh-forest-hover);
+  border-color: var(--color-rh-forest-hover);
 }
 
 .btn-dark {
   @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
-  background: var(--color-rh-black);
+  background: var(--color-rh-forest);
   color: var(--color-rh-ivory);
-  border: 1px solid var(--color-rh-black);
+  border: 1px solid var(--color-rh-forest);
 }
-.btn-dark:hover:not(:disabled) { background: #000; }
+.btn-dark:hover:not(:disabled) { background: var(--color-rh-forest-hover); }
 
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] cursor-pointer bg-white disabled:opacity-50 disabled:cursor-not-allowed;

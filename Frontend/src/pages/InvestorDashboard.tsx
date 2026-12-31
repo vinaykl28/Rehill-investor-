@@ -921,8 +921,8 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                       formatter={(value: any) => formatCurrency(Number(value) || 0)}
                     />
                     <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', color: '#66645B', paddingTop: '12px' }} />
-                    <Bar dataKey="Investment" name="Invested Capital" fill="#191919" radius={[3, 3, 0, 0]} maxBarSize={42} />
-                    <Bar dataKey="Value" name="Current Valuation" fill="#66645B" radius={[3, 3, 0, 0]} maxBarSize={42} />
+                    <Bar dataKey="Investment" name="Invested Capital" fill="#012322" radius={[3, 3, 0, 0]} maxBarSize={42} />
+                    <Bar dataKey="Value" name="Current Valuation" fill="#0F4A5A" radius={[3, 3, 0, 0]} maxBarSize={42} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

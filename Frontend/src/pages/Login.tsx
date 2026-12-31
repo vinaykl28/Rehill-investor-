@@ -4,6 +4,7 @@ import {
   Lock,
   Mail,
   ArrowRight,
+  ArrowUpRight,
   User as UserIcon,
   Phone,
   Eye,
@@ -11,10 +12,6 @@ import {
   CheckCircle2,
   Menu,
   X,
-  Activity,
-  BookOpen,
-  Camera,
-  MessageCircle,
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import Logo from '../components/Logo';
@@ -27,41 +24,9 @@ interface LoginProps {
   onLogin: (user: User) => void;
 }
 
-const HERO_SLIDES = [
-  {
-    base: '/images/hero-slide-1',
-    width: 1920,
-    height: 2571,
-    pos: 'object-center',
-    alt: 'Grand luxury multi-tower high-rise residential community in Bengaluru at twilight with landscaped courtyard and reflection pools',
-  },
-  {
-    base: '/images/hero-slide-2',
-    width: 1920,
-    height: 2571,
-    pos: 'object-center',
-    alt: 'Curved luxury residential tower in Bengaluru with warm balcony strip lighting and reflecting pool',
-  },
-  {
-    base: '/images/hero-slide-3',
-    width: 1920,
-    height: 2571,
-    pos: 'object-center',
-    alt: 'Architectural close-up of warm timber balcony soffits, cascading vertical gardens and glowing interiors',
-  },
-  {
-    base: '/images/hero-slide-4',
-    width: 1920,
-    height: 2571,
-    pos: 'object-center',
-    alt: 'Timber-clad arrival pavilion canopy and manicured tropical gardens beneath a curved residential tower',
-  },
-] as const;
-
 const NAV_LINKS = [
-  { id: 'experience', label: 'Investor Experience' },
-  { id: 'access', label: 'Investor Access' },
-  { id: 'contact', label: 'Contact Us' },
+  { id: 'about', label: 'About Us' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 const iconCls = 'absolute left-3.5 top-1/2 -translate-y-1/2 text-redhill-muted w-[17px] h-[17px] pointer-events-none';
@@ -95,8 +60,6 @@ export default function Login({ onLogin }: LoginProps) {
   const [accessDrawerOpen, setAccessDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [entering, setEntering] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
 
   const inlineFormRef = useRef<HTMLDivElement>(null);
   const drawerFormRef = useRef<HTMLDivElement>(null);
@@ -110,21 +73,12 @@ export default function Login({ onLogin }: LoginProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // Auto-advance 4-image architectural hero slideshow every 3.0s
-  useEffect(() => {
-    if (reduceMotion || heroPaused) return;
-    const id = window.setInterval(() => {
-      setActiveSlide(prev => (prev + 1) % HERO_SLIDES.length);
-    }, 3000);
-    return () => window.clearInterval(id);
-  }, [reduceMotion, heroPaused]);
 
   // Track which section is in view
   useEffect(() => {
@@ -278,8 +232,8 @@ export default function Login({ onLogin }: LoginProps) {
   const panelHeading =
     authMode === 'login'
       ? {
-          title: 'Welcome to Your Private Portfolio',
-          sub: 'Access your investments, project updates and important documents in one place.',
+          title: 'Welcome to Your Private Investor Portal',
+          sub: 'A dedicated space to access your investments, documents and updates.',
         }
       : {
           title: 'Create Your Investor Account',
@@ -430,11 +384,13 @@ export default function Login({ onLogin }: LoginProps) {
     <div className="min-h-screen bg-redhill-ivory text-redhill-charcoal">
 
       {/* ================================================================ */}
-      {/* MINIMAL IVORY NAVIGATION BAR                                      */}
+      {/* MINIMAL ARCHITECTURAL NAVIGATION BAR                              */}
       {/* ================================================================ */}
       <header
-        className={`fixed top-0 inset-x-0 z-40 bg-rh-ivory/95 backdrop-blur-sm border-b transition-shadow duration-300 ${
-          scrolled ? 'border-rh-stone shadow-[0_8px_24px_-20px_rgba(25,25,25,0.22)]' : 'border-rh-stone/70'
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-rh-ivory/95 backdrop-blur-md border-b border-rh-champagne/35 text-rh-black shadow-[0_8px_24px_-20px_rgba(1,35,34,0.2)]'
+            : 'bg-transparent border-b border-white/10 text-white'
         }`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
@@ -442,21 +398,27 @@ export default function Login({ onLogin }: LoginProps) {
           <a
             href="#top"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }}
-            aria-label="Redhill Infra — home"
+            aria-label="Red Hill Infra — home"
             className="justify-self-start shrink-0"
           >
-            <Logo />
+            <Logo variant={scrolled ? 'dark' : 'ivory'} />
           </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center justify-center gap-8 lg:gap-11 justify-self-center">
+          <nav aria-label="Primary" className="hidden md:flex items-center justify-center gap-10 lg:gap-12 justify-self-center">
             {NAV_LINKS.map(link => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => { e.preventDefault(); scrollToSection(link.id); }}
                 aria-current={activeSection === link.id ? 'true' : undefined}
-                className={`nav-link text-[13px] tracking-[0.06em] whitespace-nowrap transition-colors duration-300 ${
-                  activeSection === link.id ? 'text-rh-botanical font-semibold' : 'text-rh-botanical/70 hover:text-rh-botanical font-medium'
+                className={`nav-link text-[14px] tracking-[0.04em] whitespace-nowrap transition-colors duration-300 ${
+                  scrolled
+                    ? activeSection === link.id
+                      ? 'text-rh-forest font-semibold'
+                      : 'text-rh-black/75 hover:text-rh-forest font-medium'
+                    : activeSection === link.id
+                      ? 'text-white font-semibold'
+                      : 'text-white/85 hover:text-white font-medium'
                 }`}
               >
                 {link.label}
@@ -468,10 +430,14 @@ export default function Login({ onLogin }: LoginProps) {
             <button
               type="button"
               onClick={() => openAccessDrawer('login')}
-              className="hidden sm:inline-flex items-center gap-2 min-h-[42px] px-5 text-[11px] font-medium tracking-[0.16em] uppercase border border-rh-botanical/40 text-rh-botanical hover:border-rh-botanical hover:bg-rh-botanical hover:text-rh-ivory transition-colors cursor-pointer whitespace-nowrap"
+              className={`hidden sm:inline-flex items-center gap-2 min-h-[42px] px-5 text-[12px] font-medium tracking-[0.12em] uppercase border transition-colors cursor-pointer whitespace-nowrap rounded-xs ${
+                scrolled
+                  ? 'border-rh-forest text-rh-forest hover:bg-rh-forest hover:text-rh-ivory'
+                  : 'border-white/40 text-white bg-rh-forest/55 hover:bg-rh-forest hover:border-rh-champagne'
+              }`}
             >
-              <Lock className="w-3.5 h-3.5" />
-              Sign In
+              Investor Access
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
@@ -479,7 +445,11 @@ export default function Login({ onLogin }: LoginProps) {
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav"
-              className="md:hidden w-11 h-11 inline-flex items-center justify-center text-rh-botanical hover:bg-rh-stone/40 transition-colors cursor-pointer"
+              className={`md:hidden w-11 h-11 inline-flex items-center justify-center transition-colors cursor-pointer rounded-xs ${
+                scrolled
+                  ? 'text-rh-black hover:bg-rh-stone/40'
+                  : 'text-white hover:bg-white/10'
+              }`}
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -586,244 +556,178 @@ export default function Login({ onLogin }: LoginProps) {
       </AnimatePresence>
 
       {/* ================================================================ */}
-      {/* SPLIT-SCREEN ARCHITECTURAL COVER                                  */}
-      {/* Desktop: 52% dynamic 4-slide image (left) / 48% ivory editorial  */}
-      {/* Mobile:  image -> headline -> copy -> actions (stacked)          */}
+      {/* FULL-VIEWPORT ARCHITECTURAL EDITORIAL HERO                        */}
       {/* ================================================================ */}
-      <section id="top" className="relative bg-rh-ivory text-rh-botanical pt-16 sm:pt-20 overflow-x-clip">
-        <div className="grid grid-cols-1 lg:grid-cols-[52fr_48fr] lg:min-h-[calc(100dvh-5rem)]">
-          {/* LEFT — Dynamic 4-image architectural slideshow */}
-          <div
-            className="relative overflow-hidden bg-rh-forest h-[52dvh] min-h-[340px] max-h-[430px] lg:min-h-0 lg:max-h-none lg:h-full"
-            onMouseEnter={() => setHeroPaused(true)}
-            onMouseLeave={() => setHeroPaused(false)}
-            aria-roledescription="carousel"
-            aria-label="Redhill Infra architectural gallery"
-          >
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === activeSlide;
-              return (
-                <div
-                  key={slide.base}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                    isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                  }`}
-                >
-                  <picture className="block w-full h-full">
-                    <source
-                      type="image/avif"
-                      srcSet={`${slide.base}-800.avif 800w, ${slide.base}-1200.avif 1200w, ${slide.base}-1920.avif 1920w`}
-                      sizes="(min-width: 1024px) 52vw, 100vw"
-                    />
-                    <source
-                      type="image/webp"
-                      srcSet={`${slide.base}-800.webp 800w, ${slide.base}-1200.webp 1200w, ${slide.base}-1920.webp 1920w`}
-                      sizes="(min-width: 1024px) 52vw, 100vw"
-                    />
-                    <img
-                      src={`${slide.base}-1200.jpg`}
-                      srcSet={`${slide.base}-800.jpg 800w, ${slide.base}-1200.jpg 1200w, ${slide.base}-1920.jpg 1920w`}
-                      sizes="(min-width: 1024px) 52vw, 100vw"
-                      width={slide.width}
-                      height={slide.height}
-                      alt={slide.alt}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      fetchPriority={idx === 0 ? 'high' : 'auto'}
-                      decoding="async"
-                      className={`w-full h-full object-cover ${slide.pos} select-none ${
-                        reduceMotion
-                          ? ''
-                          : `transition-transform duration-[3500ms] ease-out will-change-transform ${
-                              isActive ? 'scale-[1.06]' : 'scale-100'
-                            }`
-                      }`}
-                    />
-                  </picture>
-                </div>
-              );
-            })}
+      <section id="top" className="relative min-h-[100dvh] w-full flex items-center overflow-hidden bg-rh-forest text-white">
+        {/* Full-bleed edge-to-edge architectural photography */}
+        <div className="absolute inset-0">
+          <picture className="block w-full h-full">
+            <source
+              type="image/avif"
+              srcSet="/images/hero-slide-1-800.avif 800w, /images/hero-slide-1-1200.avif 1200w, /images/hero-slide-1-1920.avif 1920w"
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcSet="/images/hero-slide-1-800.webp 800w, /images/hero-slide-1-1200.webp 1200w, /images/hero-slide-1-1920.webp 1920w"
+              sizes="100vw"
+            />
+            <img
+              src="/images/hero-slide-1-1920.jpg"
+              srcSet="/images/hero-slide-1-800.jpg 800w, /images/hero-slide-1-1200.jpg 1200w, /images/hero-slide-1-1920.jpg 1920w"
+              sizes="100vw"
+              width={1920}
+              height={2571}
+              alt="Contemporary luxury residential towers in Bengaluru with landscaped greenery, warm architectural lighting and reflection pools"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center lg:object-right select-none"
+            />
+          </picture>
+          {/* Directional scrim: generous contrast on left for typography, bright architectural focal point on right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#012322]/90 via-[#012322]/55 to-[#012322]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#012322]/65 via-transparent to-[#012322]/30" />
+        </div>
 
-            {/* Subtle bottom gradient for indicator legibility only */}
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/15 to-transparent z-20 pointer-events-none" />
+        {/* Hero Editorial Content */}
+        <div className="page-container relative z-10 pt-28 pb-20 sm:pt-32 sm:pb-24">
+          <div className="max-w-2xl">
+            <motion.p
+              {...rise(0.05)}
+              className="flex items-center gap-3 text-[11px] sm:text-[12px] uppercase tracking-[0.26em] text-rh-champagne font-medium mb-6 sm:mb-8"
+            >
+              <span className="w-8 h-px bg-rh-champagne/80" aria-hidden="true" />
+              RED HILL INFRA · BENGALURU
+            </motion.p>
 
-            {/* Minimal sleek slide indicators + conceptual render tag at bottom-left */}
-            <div className="absolute left-4 right-4 bottom-4 sm:left-6 sm:right-6 sm:bottom-6 z-30 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2" role="tablist" aria-label="Choose architectural slide">
-                  {HERO_SLIDES.map((slide, idx) => (
-                    <button
-                      key={slide.base}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === activeSlide}
-                      aria-label={`Show architectural view ${idx + 1} of ${HERO_SLIDES.length}`}
-                      onClick={() => setActiveSlide(idx)}
-                      className={`h-[3px] transition-all duration-300 cursor-pointer ${
-                        idx === activeSlide
-                          ? 'w-8 bg-rh-ivory'
-                          : 'w-4 bg-white/45 hover:bg-white/80'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[10px] font-mono tracking-[0.18em] text-white/85 tabular-nums">
-                  0{activeSlide + 1} / 0{HERO_SLIDES.length}
-                </span>
-              </div>
+            <motion.h1
+              {...rise(0.12)}
+              className="font-serif font-light text-white text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[1.05] tracking-[-0.015em]"
+            >
+              Spaces That Inspire.
+              <span className="block">Homes That Belong.</span>
+            </motion.h1>
 
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/85 bg-black/25 px-2.5 py-1">
-                Conceptual render
-              </span>
-            </div>
-          </div>
+            <motion.div {...rise(0.18)} className="h-px w-20 bg-rh-champagne/60 my-7 sm:my-9" aria-hidden="true" />
 
-          {/* RIGHT — Editorial content (min-w-0 prevents CSS grid horizontal overflow) */}
-          <div className="flex items-center min-w-0 overflow-hidden">
-            <div className="w-full px-6 py-8 sm:px-10 sm:py-12 lg:px-10 xl:px-16 2xl:px-20 lg:py-20 max-w-[680px]">
-              <motion.p {...rise(0.05)} className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-rh-champagne font-medium mb-4 sm:mb-7">
-                Redhill Infra · Bengaluru
-              </motion.p>
+            <motion.p
+              {...rise(0.24)}
+              className="text-[16px] sm:text-[18px] leading-[1.65] text-rh-ivory/90 font-light max-w-xl"
+            >
+              Thoughtfully designed residences and developments where contemporary architecture, nature and everyday comfort come together.
+            </motion.p>
 
-              <motion.h1
-                {...rise(0.12)}
-                className="font-serif font-light uppercase text-rh-botanical text-[clamp(2rem,8vw,2.75rem)] leading-[1.15] lg:text-[clamp(1.75rem,2.75vw,3.25rem)] lg:leading-[1.08] tracking-[0.015em] break-words"
+            <motion.div {...rise(0.32)} className="mt-9 sm:mt-11">
+              <button
+                type="button"
+                onClick={() => openAccessDrawer('login')}
+                className="inline-flex items-center justify-center gap-3 min-h-[52px] px-7 sm:px-8 bg-rh-forest hover:bg-rh-forest-hover text-rh-ivory border border-rh-champagne/45 text-[12px] font-medium uppercase tracking-[0.16em] rounded-xs transition-colors duration-250 cursor-pointer"
               >
-                Spaces that inspire.
-                <span className="block">Homes that belong.</span>
-              </motion.h1>
-
-              <motion.div {...rise(0.2)} className="h-px w-20 bg-rh-stone my-6 sm:my-9" aria-hidden="true" />
-
-              <motion.p {...rise(0.24)} className="text-[15px] sm:text-base lg:text-[17px] leading-relaxed text-rh-botanical/80 font-light max-w-md">
-                Thoughtfully designed residences where contemporary architecture, nature and everyday comfort come together.
-              </motion.p>
-
-              <motion.p {...rise(0.28)} className="mt-5 sm:mt-6 font-serif italic text-xl sm:text-2xl text-rh-botanical">
-                Discover Redhill Infra.
-              </motion.p>
-
-              <motion.div {...rise(0.34)} className="mt-7 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <button type="button" onClick={() => openAccessDrawer('login')} className="btn-botanical w-full sm:w-auto">
-                  Explore Our Projects
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button type="button" onClick={scrollToAccessSection} className="btn-botanical-outline w-full sm:w-auto">
-                  <Lock className="w-3.5 h-3.5" />
-                  Investor Access
-                </button>
-              </motion.div>
-            </div>
+                Explore Our Projects
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </motion.div>
           </div>
         </div>
+
+        {/* Discreet Conceptual Render attribution */}
+        <span className="absolute right-5 bottom-5 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-white/75 bg-rh-forest/55 px-2.5 py-1 border border-white/15">
+          Conceptual Render
+        </span>
       </section>
 
       {/* ================================================================ */}
-      {/* 01 — THE INVESTOR EXPERIENCE (Swan Realty Bodhi Editorial Style) */}
+      {/* 01 — ABOUT RED HILL INFRA (Editorial Architecture & Philosophy)    */}
       {/* ================================================================ */}
-      <section id="experience" className="relative bg-rh-ivory border-t text-rh-botanical py-12 sm:py-24 lg:py-32 overflow-hidden border-b border-rh-stone">
-        <div className="page-container relative">
-          
-          {/* Section Heading */}
-          <div className="relative z-20 mb-6 sm:mb-12 lg:mb-14">
-            <Reveal>
-              <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-3">
-                <span className="w-6 sm:w-10 h-px bg-rh-botanical/40" />
-                <span className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-rh-botanical/75 font-semibold">
-                  01 — Portfolio Transparency
-                </span>
-              </div>
-              <h2 className="font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] font-light text-rh-botanical tracking-[0.03em] sm:tracking-[0.04em] leading-[1.05] uppercase select-none">
-                The Investor Experience
-              </h2>
-            </Reveal>
-          </div>
-
-          {/* Two-Column Bodhi Layout: 50-55% Image (Left) + Editorial Content (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 xl:gap-20 items-start lg:items-center">
-            
-            {/* Left Column: Architectural Photography (Occupying ~55% content width on desktop) */}
-            <Reveal className="lg:col-span-7 xl:col-span-7 relative z-10">
-              <div className="relative aspect-[4/3] rounded-xs overflow-hidden border border-rh-stone shadow-[0_24px_60px_-24px_rgba(25,25,25,0.14)] group bg-rh-soft-ivory">
-                <picture className="block w-full h-full">
-                  <source
-                    type="image/avif"
-                    srcSet="/images/experience-feature-800.avif 800w, /images/experience-feature-1200.avif 1200w, /images/experience-feature-1920.avif 1920w"
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                  />
-                  <source
-                    type="image/webp"
-                    srcSet="/images/experience-feature-800.webp 800w, /images/experience-feature-1200.webp 1200w, /images/experience-feature-1920.webp 1920w"
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                  />
-                  <img
-                    src="/images/experience-feature-1200.jpg"
-                    srcSet="/images/experience-feature-800.jpg 800w, /images/experience-feature-1200.jpg 1200w, /images/experience-feature-1920.jpg 1920w"
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                    width={1920}
-                    height={1434}
-                    alt="Curved travertine and teak-soffit residential residence with landscaped stone water court in Bengaluru"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-rh-black/75 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 text-xs text-white/95 flex items-center justify-between border-t border-white/20 pt-3 sm:pt-3.5 backdrop-blur-xs">
-                  <span className="uppercase tracking-[0.2em] font-medium text-[10px] sm:text-[11px]">Boutique High-Rise Living</span>
-                  <span className="text-white/80 font-light text-[10px] sm:text-[11px]">12+ Storeys · Bengaluru</span>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Right Column: Investor Experience Description & Feature Breakdown (~45% width) */}
-            <div className="lg:col-span-5 xl:col-span-5 relative z-20 space-y-7 sm:space-y-8">
+      <section id="about" className="relative bg-rh-ivory text-rh-black py-16 sm:py-24 lg:py-32 border-b border-rh-champagne/30">
+        <div className="page-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Left: Editorial Intro & Architectural Vertical Lines */}
+            <div className="lg:col-span-5 space-y-6">
               <Reveal>
-                <h3 className="font-serif text-[clamp(1.75rem,2.7vw,2.65rem)] text-rh-botanical font-normal leading-[1.14] tracking-tight">
-                  Every square foot, milestone and rupee — accounted for in real time.
-                </h3>
-                <p className="mt-4 sm:mt-5 text-rh-botanical/80 leading-relaxed text-sm sm:text-base lg:text-[16px] font-light">
-                  Designed as a private residential ownership and investment portal, Redhill gives you direct visibility into your allocated area, construction stages, project documents, and capital ledger.
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-8 h-px bg-rh-champagne" aria-hidden="true" />
+                  <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.22em] text-rh-muted font-medium">
+                    01 — About Red Hill Infra
+                  </span>
+                </div>
+                <h2 className="font-serif text-[clamp(2.25rem,3.4vw,3.15rem)] font-light text-rh-black leading-[1.1] tracking-[-0.015em]">
+                  Contemporary residential communities, transparently developed.
+                </h2>
+                <p className="mt-5 text-[16px] sm:text-[17px] text-rh-muted leading-[1.7] font-light">
+                  Red Hill Infra Pvt Ltd is a Bengaluru-based real estate developer focused on boutique residential communities built around enduring materials, natural light and accountable execution.
                 </p>
               </Reveal>
 
-              <ol className="divide-y divide-rh-botanical/12 border-y border-rh-botanical/15">
-                {[
-                  { icon: Activity, title: 'Stage-by-Stage Milestones', desc: 'Documentation, statutory approvals and construction progress tracked with recorded dates.' },
-                  { icon: BookOpen, title: 'Audited Capital Ledger', desc: 'Initial assignments, additional allocations and allotted square footage recorded with buy rates.' },
-                  { icon: Camera, title: 'Site Progress & Media', desc: 'Direct site camera feeds alongside dated progress photography and engineering dispatches.' },
-                  { icon: MessageCircle, title: 'Executive Relationship Desk', desc: 'Project-specific communication thread with the Redhill Bengaluru team.' },
-                ].map((item, i) => (
-                  <Reveal as="li" key={item.title} delay={i * 0.05} className="py-4 sm:py-5 flex gap-3.5 sm:gap-4 items-start group">
-                    <span className="font-serif text-rh-botanical/45 group-hover:text-rh-botanical transition-colors text-base sm:text-lg tabular w-6 shrink-0 font-light pt-0.5">
-                      0{i + 1}
-                    </span>
-                    <div className="flex-1">
-                      <h4 className="text-rh-botanical font-medium flex items-center gap-2 mb-1 text-sm tracking-wide">
-                        <item.icon className="w-4 h-4 text-rh-botanical/80 shrink-0" />
-                        {item.title}
-                      </h4>
-                      <p className="text-xs sm:text-[13px] text-rh-botanical/75 leading-relaxed font-light">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </Reveal>
+              {/* Subtle architectural line motif echoing official logo */}
+              <div className="pt-4 flex items-end gap-1.5 h-10 opacity-35" aria-hidden="true">
+                {[38, 52, 66, 82, 100, 88, 72, 58].map((h, idx) => (
+                  <span key={idx} className="w-[2px] bg-rh-forest" style={{ height: `${h}%` }} />
                 ))}
-              </ol>
+              </div>
             </div>
 
+            {/* Right: Architectural Photography & Verified Transparency Pillars */}
+            <div className="lg:col-span-7 space-y-10">
+              <Reveal>
+                <div className="relative aspect-[16/10] overflow-hidden border border-rh-champagne/40 bg-rh-soft-ivory">
+                  <picture className="block w-full h-full">
+                    <source
+                      type="image/avif"
+                      srcSet="/images/experience-feature-800.avif 800w, /images/experience-feature-1200.avif 1200w, /images/experience-feature-1920.avif 1920w"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                    />
+                    <source
+                      type="image/webp"
+                      srcSet="/images/experience-feature-800.webp 800w, /images/experience-feature-1200.webp 1200w, /images/experience-feature-1920.webp 1920w"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                    />
+                    <img
+                      src="/images/experience-feature-1200.jpg"
+                      srcSet="/images/experience-feature-800.jpg 800w, /images/experience-feature-1200.jpg 1200w, /images/experience-feature-1920.jpg 1920w"
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      width={1920}
+                      height={1434}
+                      alt="Curved travertine and timber-soffit residential development with landscaped courtyard in Bengaluru"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
+                  <span className="absolute right-4 bottom-4 text-[10px] uppercase tracking-[0.2em] text-white/80 bg-rh-forest/65 px-2.5 py-1 border border-white/15">
+                    Conceptual Render
+                  </span>
+                </div>
+              </Reveal>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-rh-champagne/40 pt-8">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-rh-champagne font-medium mb-2">Development Philosophy</p>
+                  <p className="text-[15px] text-rh-black/80 leading-relaxed font-light">
+                    Every project pairs clean contemporary architecture with landscaped open courts, thoughtful spatial planning and statutory clarity from land title through handover.
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-rh-champagne font-medium mb-2">Investor Stewardship</p>
+                  <p className="text-[15px] text-rh-black/80 leading-relaxed font-light">
+                    Registered investors receive direct portal access to allotted square footage, audited capital ledger entries, construction milestones and project documentation.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ================================================================ */}
-      {/* 02 — INVESTOR ACCESS (Refined Two-Column Private Portfolio View)  */}
+      {/* 02 — PRIVATE INVESTOR ACCESS                                      */}
       {/* ================================================================ */}
-      <section id="access" className="py-12 sm:py-24 lg:py-28 bg-white">
+      <section id="access" className="py-16 sm:py-24 lg:py-28 bg-white">
         <div className="page-container">
-          <div className="overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-rh-stone bg-white">
-            {/* Left Column: Moody Blue-Hour Architectural Imagery + Welcome Editorial Presentation */}
-            <div className="lg:col-span-6 relative min-h-[320px] sm:min-h-[380px] lg:min-h-[620px] flex flex-col justify-between p-6 sm:p-10 lg:p-12 text-white bg-rh-black overflow-hidden">
+          <div className="overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-rh-champagne/45 bg-white">
+            {/* Left Column: Deep Forest Green Editorial Presentation */}
+            <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[600px] flex flex-col justify-between p-7 sm:p-10 lg:p-12 text-white bg-rh-forest overflow-hidden">
               <picture className="absolute inset-0 block w-full h-full">
                 <source
                   type="image/avif"
@@ -841,57 +745,46 @@ export default function Login({ onLogin }: LoginProps) {
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   width={1920}
                   height={2571}
-                  alt="Moody blue-hour architectural photograph of a contemporary Redhill residence in Bengaluru"
+                  alt="Architectural twilight view of a contemporary Red Hill residential development in Bengaluru"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center opacity-45"
                 />
               </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-rh-black/90 via-rh-black/55 to-rh-black/40" />
-              <div className="absolute inset-0 bg-gradient-to-r from-rh-black/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#012322]/95 via-[#012322]/75 to-[#012322]/60" />
 
               <div className="relative z-10 flex items-center justify-between gap-4">
-                <Logo light />
-                <span className="eyebrow text-rh-stone border border-white/25 bg-rh-black/50 px-2.5 sm:px-3 py-1 rounded-xs text-[10px] sm:text-xs">
+                <Logo variant="champagne" />
+                <span className="text-[10px] uppercase tracking-[0.2em] text-rh-champagne border border-rh-champagne/40 bg-rh-forest/70 px-3 py-1">
                   Bengaluru
                 </span>
               </div>
 
-              <div className="relative z-10 space-y-3 sm:space-y-5 my-auto py-5 sm:py-8">
-                <p className="eyebrow text-rh-stone flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs">
-                  <span className="w-6 sm:w-8 h-px bg-rh-stone" />
+              <div className="relative z-10 space-y-4 my-auto py-8">
+                <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-rh-champagne">
+                  <span className="w-8 h-px bg-rh-champagne" aria-hidden="true" />
                   02 — Private Investor Portal
                 </p>
-                <h2 className="font-serif text-[clamp(1.5rem,2.8vw,2.75rem)] text-white font-normal leading-[1.12]">
-                  Contemporary residential communities, transparently managed.
+                <h2 className="font-serif text-[clamp(1.75rem,3vw,2.75rem)] text-white font-light leading-[1.12]">
+                  Private wealth clarity for every development milestone.
                 </h2>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-md font-light line-clamp-3 sm:line-clamp-none">
-                  Review your property allocations, allotted square footage, project milestones, documents, and capital ledger statements in one dedicated place.
+                <p className="text-sm text-rh-ivory/85 leading-relaxed max-w-md font-light">
+                  Sign in with your registered email, phone number or login ID to review your investments, allotted square footage, project milestones and documents.
                 </p>
               </div>
 
-              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 sm:pt-6 border-t border-white/20 text-xs">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Developments</p>
-                  <p className="text-white font-medium text-sm mt-0.5">2 – 5 Acres</p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Architecture</p>
-                  <p className="text-white font-medium text-sm mt-0.5">12+ Storeys</p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-rh-stone">Support</p>
-                  <p className="text-white font-medium text-sm mt-0.5">Relationship Desk</p>
-                </div>
+              <div className="relative z-10 pt-5 border-t border-rh-champagne/25 flex items-center justify-between text-xs text-rh-ivory/75">
+                <span>Private Client Relationship Desk</span>
+                <span className="font-mono text-rh-champagne">invest@redhillinfra.com</span>
               </div>
             </div>
 
-            {/* Right Column: Minimal Login / Registration / Recovery Form */}
-            <div ref={inlineFormRef} className="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-center bg-white">
+            {/* Right Column: Private Banking Style Login / Registration Form */}
+            <div ref={inlineFormRef} className="lg:col-span-6 p-7 sm:p-10 lg:p-14 flex flex-col justify-center bg-white">
               <div className="max-w-md w-full mx-auto">
                 <div className="mb-7">
-                  <p className="eyebrow text-rh-champagne mb-2">Investor Access</p>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-rh-botanical font-normal tracking-tight">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium mb-2">Investor Access</p>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-rh-black font-normal tracking-tight">
                     {panelHeading.title}
                   </h3>
                   <p className="text-sm text-redhill-muted mt-1.5 leading-relaxed">
@@ -905,48 +798,52 @@ export default function Login({ onLogin }: LoginProps) {
         </div>
       </section>
 
-      {/* Contact Us */}
-      <section id="contact" className="bg-rh-ivory border-t border-rh-stone py-12 sm:py-20">
+      {/* ================================================================ */}
+      {/* 03 — CONTACT                                                      */}
+      {/* ================================================================ */}
+      <section id="contact" className="bg-rh-ivory border-t border-rh-champagne/35 py-14 sm:py-20">
         <div className="page-container">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-1.5 max-w-xl">
-              <p className="eyebrow text-rh-champagne">03 — Contact Us</p>
-              <h2 className="font-serif text-[clamp(1.75rem,3vw,2.5rem)] text-rh-botanical font-light tracking-tight">
-                Speak with the Redhill Bengaluru Desk
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-2 max-w-xl">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium">03 — Contact</p>
+              <h2 className="font-serif text-[clamp(1.85rem,3vw,2.65rem)] text-rh-black font-light tracking-tight">
+                Speak with the Red Hill Bengaluru Desk
               </h2>
-              <p className="text-sm text-redhill-muted">
-                Questions about developments, investor onboarding, or scheduling a private site walkthrough? Reach our team directly.
+              <p className="text-sm sm:text-base text-redhill-muted font-light">
+                For development enquiries, investor onboarding or scheduling a private site walkthrough, reach our team directly.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 shrink-0 text-sm">
-              <div className="border-l border-rh-stone pl-4">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted">Email</p>
-                <a href="mailto:invest@redhillinfra.com" className="font-medium text-rh-botanical hover:text-rh-forest underline-offset-4 hover:underline transition-colors mt-0.5 block">
+              <div className="border-l border-rh-champagne/60 pl-4">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-redhill-muted">Email</p>
+                <a href="mailto:invest@redhillinfra.com" className="font-medium text-rh-forest hover:underline underline-offset-4 transition-colors mt-1 block">
                   invest@redhillinfra.com
                 </a>
               </div>
-              <div className="border-l border-rh-stone pl-4">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted">Telephone</p>
-                <a href="tel:+918041239000" className="font-medium text-rh-botanical hover:text-rh-forest underline-offset-4 hover:underline transition-colors tabular-nums mt-0.5 block">
+              <div className="border-l border-rh-champagne/60 pl-4">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-redhill-muted">Telephone</p>
+                <a href="tel:+918041239000" className="font-medium text-rh-forest hover:underline underline-offset-4 transition-colors tabular-nums mt-1 block">
                   +91 80 4123 9000
                 </a>
               </div>
-              <div className="border-l border-rh-stone pl-4">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted">Office Hours</p>
-                <p className="font-medium text-rh-botanical mt-0.5">Mon–Sat · 9:30–18:30 IST</p>
+              <div className="border-l border-rh-champagne/60 pl-4">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-redhill-muted">Office Hours</p>
+                <p className="font-medium text-rh-black mt-1">Mon–Sat · 9:30–18:30 IST</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-rh-black text-rh-ivory border-t border-rh-black py-10" style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}>
+      {/* ================================================================ */}
+      {/* CORPORATE FOOTER (Deep Forest Green)                              */}
+      {/* ================================================================ */}
+      <footer className="bg-rh-forest text-rh-ivory border-t border-rh-champagne/25 py-10" style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}>
         <div className="page-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <Logo light />
-          <p className="text-xs text-rh-stone">
-            © {new Date().getFullYear()} Red Hill Infra Pvt Ltd. Contemporary Boutique Residential Developments · Bengaluru, India.
+          <Logo variant="ivory" />
+          <p className="text-xs text-rh-stone/90 font-light">
+            © {new Date().getFullYear()} Red Hill Infra Pvt Ltd. Contemporary Residential Developments · Bengaluru, India.
           </p>
         </div>
       </footer>
