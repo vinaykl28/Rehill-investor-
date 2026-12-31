@@ -945,10 +945,10 @@ export default function Login({ onLogin }: LoginProps) {
             <div className="space-y-2 max-w-xl">
               <p className="text-[12px] sm:text-[13px] uppercase tracking-[0.22em] text-[#0C2321] font-bold">Contact</p>
               <h2 className="font-serif text-[clamp(1.85rem,3vw,2.65rem)] text-rh-black font-light tracking-tight">
-                Speak with the Red Hill Bengaluru Desk
+                Connect with Red Hill Infra
               </h2>
               <p className="text-sm sm:text-base text-redhill-muted font-light">
-                For development enquiries, investor onboarding or scheduling a private site walkthrough, reach our team directly.
+                For residential developments, investor relations or private consultations in Bengaluru, reach our office directly.
               </p>
             </div>
 
