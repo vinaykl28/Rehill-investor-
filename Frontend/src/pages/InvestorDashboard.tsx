@@ -341,17 +341,17 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
       {/* ================================================================ */}
       {/* EDITORIAL PORTFOLIO HEADER                                       */}
       {/* ================================================================ */}
-      <section className="bg-white border-b border-redhill-line pt-7 sm:pt-9 pb-6">
+      <section className="bg-[#FAF8F0] border-b border-rh-champagne/35 pt-7 sm:pt-9 pb-6">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-px bg-redhill-red" />
-                <span className="eyebrow text-redhill-gold">Private Wealth Portfolio · Bengaluru</span>
+                <span className="w-8 h-px bg-rh-champagne" />
+                <span className="eyebrow text-[#0C2321] font-bold">Private Wealth Portfolio · Bengaluru</span>
               </div>
               <button
                 type="button"
@@ -364,9 +364,9 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-redhill-charcoal font-normal tracking-tight">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-rh-black font-light tracking-tight">
                   Welcome Back,{' '}
-                  <span className="italic text-redhill-gold font-light">{(user?.name || 'Investor').split(' ')[0]}</span>
+                  <span className="italic text-[#0C2321] font-normal">{(user?.name || 'Investor').split(' ')[0]}</span>
                 </h1>
                 <p className="text-redhill-muted text-sm sm:text-base mt-2 max-w-xl font-light">
                   Your investments. Your projects. Your journey.
@@ -621,11 +621,11 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                     Total Valuation: {formatCurrency(totalMarketValue)}
                   </span>
                 </div>
-                <div className="w-full h-3 rounded-full overflow-hidden flex bg-redhill-sand gap-0.5">
+                <div className="w-full h-3 rounded-none overflow-hidden flex bg-redhill-sand gap-0.5">
                   {projects.map((p, i) => {
                     const val = (p.allotted_sqft || 0) * (p.market_price_per_sqft || 0);
                     const pct = totalMarketValue > 0 ? Math.max(4, Math.round((val / totalMarketValue) * 100)) : 0;
-                    const palette = ['bg-redhill-charcoal', 'bg-redhill-red', 'bg-redhill-gold', 'bg-stone-500'];
+                    const palette = ['bg-[#0C2321]', 'bg-[#0F4A5A]', 'bg-[#C6A47E]', 'bg-[#251B2F]'];
                     return (
                       <div
                         key={p.id}
@@ -640,7 +640,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                   {projects.map((p, i) => {
                     const val = (p.allotted_sqft || 0) * (p.market_price_per_sqft || 0);
                     const pct = totalMarketValue > 0 ? Math.round((val / totalMarketValue) * 100) : 0;
-                    const dots = ['bg-redhill-charcoal', 'bg-redhill-red', 'bg-redhill-gold', 'bg-stone-500'];
+                    const dots = ['bg-[#0C2321]', 'bg-[#0F4A5A]', 'bg-[#C6A47E]', 'bg-[#251B2F]'];
                     return (
                       <span key={p.id} className="inline-flex items-center gap-2 text-xs text-redhill-charcoal">
                         <span className={`w-2.5 h-2.5 rounded-xs ${dots[i % dots.length]}`} />

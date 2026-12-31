@@ -504,27 +504,27 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
 
                 <div className="space-y-4">
                   {constructionMilestones.map((m, idx) => (
-                    <div key={m.id} className="bg-white rounded-xl p-6 border border-redhill-line shadow-lg hover:border-redhill-line transition-all">
+                    <div key={m.id} className="lux-card lux-card-hover p-6">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div className="flex items-start gap-4">
                           <div className={cn(
-                            "w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-sm",
+                            "w-10 h-10 rounded-xs flex items-center justify-center shrink-0 font-semibold text-sm",
                             m.status === 'completed' ? "bg-emerald-500/10 text-emerald-700" :
-                              m.status === 'in_progress' ? "bg-amber-500/10 text-amber-700" : "bg-redhill-sand/70 text-stone-500"
+                              m.status === 'in_progress' ? "bg-[#0F4A5A]/10 text-[#0F4A5A]" : "bg-redhill-sand/70 text-redhill-muted"
                           )}>
                             {idx + 1}
                           </div>
                           <div>
-                            <h3 className="font-bold text-lg text-redhill-charcoal font-serif">{m.name}</h3>
+                            <h3 className="font-medium text-lg text-redhill-charcoal font-serif">{m.name}</h3>
                             <div className="flex flex-wrap gap-4 mt-1 text-sm text-redhill-muted">
                               {m.status === 'completed' ? (
-                                <span className="flex items-center gap-1 text-emerald-700 font-bold uppercase tracking-wider text-[10px]">
+                                <span className="flex items-center gap-1 text-emerald-700 font-semibold uppercase tracking-wider text-[10px]">
                                   <CheckCircle2 className="w-3 h-3" /> Completed
                                 </span>
                               ) : (
                                 <>
-                                  <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-redhill-red/70" /> Start: {m.start_date || 'TBA'}</span>
-                                  <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-amber-500/70" /> Expected: {m.expected_completion || 'TBA'}</span>
+                                  <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-[#0C2321]" /> Start: {m.start_date || 'TBA'}</span>
+                                  <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#0F4A5A]" /> Expected: {m.expected_completion || 'TBA'}</span>
                                 </>
                               )}
                               {m.actual_completion && (
@@ -539,15 +539,15 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                         <div className="flex flex-col items-end gap-3 w-full md:w-64">
                           <div className="flex justify-between w-full text-sm mb-1">
                             <StatusBadge status={m.status} />
-                            <span className="font-bold text-redhill-charcoal">{m.completion_percentage}%</span>
+                            <span className="font-semibold text-redhill-charcoal tabular">{m.completion_percentage}%</span>
                           </div>
-                          <div className="w-full bg-redhill-sand/70 h-2 rounded-full overflow-hidden">
+                          <div className="w-full bg-redhill-sand/70 h-1.5 rounded-none overflow-hidden">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${m.completion_percentage}%` }}
                               className={cn(
-                                "h-full rounded-full shadow-[0_0_10px_rgba(227,30,36,0.3)]",
-                                m.status === 'completed' ? "bg-emerald-500" : "bg-redhill-red"
+                                "h-full rounded-none",
+                                m.status === 'completed' ? "bg-emerald-700" : "bg-[#0C2321]"
                               )}
                             />
                           </div>
@@ -559,14 +559,14 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               </section>
 
               {/* Announcements */}
-              <section className="bg-white rounded-2xl p-8 border border-redhill-line shadow-xl">
-                <h2 className="text-2xl font-bold text-redhill-charcoal mb-8 flex items-center gap-3 font-serif">
-                  <Bell className="text-redhill-red" />
+              <section className="lux-card p-6 sm:p-8">
+                <h2 className="text-2xl font-light text-redhill-charcoal mb-6 flex items-center gap-3 font-serif">
+                  <Bell className="text-[#0C2321] w-5 h-5" />
                   Latest Announcements
                 </h2>
-                <div className="space-y-6">
+                <div className="space-y-4">
                   {announcements.length > 0 ? announcements.map(a => (
-                    <div key={a.id} className="border-l-4 border-redhill-red pl-6 py-2 relative bg-[#FBF9F5] rounded-r-xl p-4">
+                    <div key={a.id} className="border-l-2 border-[#0C2321] pl-5 py-3 bg-[#FAF8F0]">
                       <p className="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">
                         {new Date(a.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                       </p>
@@ -590,7 +590,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               className="grid grid-cols-1 lg:grid-cols-2 gap-10"
             >
               {/* Documentation Stage */}
-              <section className="bg-white rounded-2xl p-8 border border-redhill-line shadow-xl">
+              <section className="lux-card p-6 sm:p-8">
                 <h2 className="text-xl font-bold text-redhill-charcoal mb-8 flex items-center gap-3 font-serif">
                   <FileText className="text-redhill-red" />
                   Documentation Stage
@@ -627,7 +627,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               </section>
 
               {/* Approval Stage */}
-              <section className="bg-white rounded-2xl p-8 border border-redhill-line shadow-xl">
+              <section className="lux-card p-6 sm:p-8">
                 <h2 className="text-xl font-bold text-redhill-charcoal mb-8 flex items-center gap-3 font-serif">
                   <CheckCircle2 className="text-redhill-red" />
                   Approval Stage
@@ -1008,13 +1008,13 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Ask a question regarding this boutique residence..."
-                    className="flex-1 bg-white border border-redhill-line rounded-xl px-4 py-3 text-sm text-redhill-charcoal placeholder-stone-400 focus:outline-none focus:border-redhill-red/50 focus:ring-2 focus:ring-redhill-red/20 transition-all"
+                    className="flex-1 bg-white border border-redhill-line rounded-none px-4 py-3 text-sm text-redhill-charcoal placeholder-stone-400 focus:outline-none focus:border-[#0C2321] transition-colors"
                     disabled={sending}
                   />
                   <button
                     type="submit"
                     disabled={sending || !newMessage.trim()}
-                    className="bg-redhill-red hover:bg-redhill-crimson disabled:opacity-40 disabled:cursor-not-allowed text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+                    className="bg-[#0C2321] hover:bg-[#133330] disabled:opacity-40 disabled:cursor-not-allowed text-rh-ivory px-6 py-3 rounded-none text-xs font-medium uppercase tracking-[0.14em] flex items-center gap-2 transition-colors cursor-pointer shrink-0"
                   >
                     <Send className="w-4 h-4" />
                     <span className="hidden sm:inline">

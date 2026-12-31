@@ -580,7 +580,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
             className={cn(
               "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium text-xs sm:text-sm cursor-pointer",
               isActive
-                ? "bg-redhill-charcoal text-white shadow-xs border border-redhill-charcoal font-semibold"
+                ? "bg-[#0C2321] text-rh-ivory shadow-xs border border-[#0C2321] font-semibold"
                 : "text-stone-700 hover:text-redhill-charcoal hover:bg-redhill-sand/70 border border-transparent"
             )}
           >
@@ -720,7 +720,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
                           e.stopPropagation();
                           openProjectDrawer(p);
                         }}
-                        className="w-full py-2.5 bg-redhill-ivory hover:bg-redhill-charcoal text-redhill-charcoal hover:text-white text-xs font-medium rounded-md transition-colors border border-redhill-line cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full py-2.5 bg-[#FAF8F0] hover:bg-[#0C2321] text-rh-black hover:text-rh-ivory text-xs font-medium rounded-none transition-colors border border-redhill-line cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <span>Manage Milestones &amp; Updates</span>
                         <ChevronRight className="w-3.5 h-3.5" />

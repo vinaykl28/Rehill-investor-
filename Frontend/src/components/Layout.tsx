@@ -263,7 +263,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                       }}
                       aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} new)` : ''}`}
                       aria-expanded={notificationsOpen}
-                      className="relative w-10 h-10 inline-flex items-center justify-center rounded-full border border-redhill-line hover:border-redhill-stone bg-white text-redhill-charcoal transition-colors cursor-pointer"
+                      className="relative w-10 h-10 inline-flex items-center justify-center rounded-none border border-[#0C2321]/30 hover:border-[#0C2321] bg-[#FAF8F0] text-[#0C2321] transition-colors cursor-pointer"
                     >
                       <Bell className="w-4 h-4" />
                       {unreadCount > 0 && (
@@ -361,7 +361,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                     onClick={() => setProfileOpen(o => !o)}
                     aria-haspopup="menu"
                     aria-expanded={profileOpen}
-                    className="btn-press flex items-center gap-3 pl-1.5 pr-3 py-1.5 rounded-full border border-redhill-line hover:border-redhill-stone bg-white cursor-pointer"
+                    className="btn-press flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-none border border-[#0C2321]/30 hover:border-[#0C2321] bg-[#FAF8F0] cursor-pointer"
                   >
                     <span className="w-8 h-8 rounded-full bg-redhill-charcoal text-white flex items-center justify-center text-[11px] font-semibold tracking-wide">
                       {initials}
