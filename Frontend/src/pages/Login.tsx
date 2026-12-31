@@ -807,8 +807,8 @@ export default function Login({ onLogin }: LoginProps) {
               <Reveal>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-8 h-px bg-rh-champagne" aria-hidden="true" />
-                  <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.22em] text-rh-muted font-medium">
-                    01 — About Red Hill Infra
+                  <span className="text-[12px] sm:text-[13px] uppercase tracking-[0.22em] text-[#0C2321] font-bold">
+                    About Red Hill Infra
                   </span>
                 </div>
                 <h2 className="font-serif text-[clamp(2.25rem,3.4vw,3.15rem)] font-light text-rh-black leading-[1.1] tracking-[-0.015em]">
@@ -928,9 +928,9 @@ export default function Login({ onLogin }: LoginProps) {
               </div>
 
               <div className="relative z-10 space-y-4 my-auto py-8">
-                <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-rh-champagne">
+                <p className="flex items-center gap-3 text-[12px] uppercase tracking-[0.22em] text-rh-champagne font-bold">
                   <span className="w-8 h-px bg-rh-champagne/80" aria-hidden="true" />
-                  02 — Private Investor Portal
+                  Private Investor Portal
                 </p>
                 <h2 className="font-serif text-[clamp(1.85rem,3vw,2.75rem)] text-white font-light leading-[1.12]">
                   Private wealth clarity for every development milestone.
@@ -972,7 +972,7 @@ export default function Login({ onLogin }: LoginProps) {
         <div className="page-container">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-2 max-w-xl">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium">03 — Contact</p>
+              <p className="text-[12px] sm:text-[13px] uppercase tracking-[0.22em] text-[#0C2321] font-bold">Contact</p>
               <h2 className="font-serif text-[clamp(1.85rem,3vw,2.65rem)] text-rh-black font-light tracking-tight">
                 Speak with the Red Hill Bengaluru Desk
               </h2>
