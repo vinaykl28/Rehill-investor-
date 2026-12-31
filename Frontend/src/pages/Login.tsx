@@ -567,7 +567,7 @@ export default function Login({ onLogin }: LoginProps) {
 
         {/* Hero Editorial Content */}
         <div className="page-container relative z-10 pt-28 pb-20 sm:pt-32 sm:pb-24">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <motion.p
               {...rise(0.05)}
               className="flex items-center gap-3 text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-rh-black/75 font-medium mb-5 sm:mb-7"
@@ -578,7 +578,7 @@ export default function Login({ onLogin }: LoginProps) {
 
             <motion.h1
               {...rise(0.12)}
-              className="font-serif font-normal text-rh-black text-[clamp(2.75rem,5.4vw,5rem)] leading-[1.06] tracking-[-0.015em]"
+              className="font-serif font-normal text-rh-black text-[clamp(2.5rem,4.4vw,4.35rem)] leading-[1.06] tracking-[-0.015em]"
             >
               Spaces That Inspire.
               <span className="block">Homes That Belong.</span>
