@@ -29,28 +29,20 @@ interface LoginProps {
   onLogin: (user: User) => void;
 }
 
-const HERO_SLIDES = [
+const HERO_HEADLINES = [
   {
-    src: '/images/hero-editorial.jpg',
-    alt: 'Contemporary luxury residential terrace in Bengaluru with curved timber soffit, glass pavilion, olive tree and golden-hour skyline',
     line1: 'Spaces That Inspire.',
     line2: 'Homes That Belong.',
   },
   {
-    src: '/images/hero-slide-2-1920.jpg',
-    alt: 'Curved luxury residential tower in Bengaluru with warm balcony strip lighting and reflecting pool',
     line1: 'Designed for Today.',
     line2: 'Built for Generations.',
   },
   {
-    src: '/images/hero-slide-3-1920.jpg',
-    alt: 'Architectural close-up of warm timber balcony soffits, cascading vertical gardens and glowing interiors',
     line1: 'Beyond Architecture.',
     line2: 'A Better Way to Live.',
   },
   {
-    src: '/images/hero-slide-4-1920.jpg',
-    alt: 'Timber-clad arrival pavilion canopy and manicured tropical gardens beneath a curved residential tower',
     line1: 'Built on Trust.',
     line2: 'Focused on Tomorrow.',
   },
@@ -132,7 +124,7 @@ export default function Login({ onLogin }: LoginProps) {
   useEffect(() => {
     if (reduceMotion || heroPaused || accessDrawerOpen || mobileNavOpen) return;
     const id = window.setInterval(() => {
-      setActiveSlide(prev => (prev + 1) % HERO_SLIDES.length);
+      setActiveSlide(prev => (prev + 1) % HERO_HEADLINES.length);
     }, 7000);
     return () => window.clearInterval(id);
   }, [reduceMotion, heroPaused, accessDrawerOpen, mobileNavOpen]);
@@ -625,34 +617,22 @@ export default function Login({ onLogin }: LoginProps) {
           className="hidden lg:block absolute inset-0 will-change-transform"
           style={reduceMotion ? undefined : { scale: heroScale, y: heroParallaxY }}
         >
-          {HERO_SLIDES.map((slide, idx) => {
-            const isCurrent = idx === activeSlide;
-            return (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                aria-hidden={!isCurrent}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                fetchPriority={idx === 0 ? 'high' : 'auto'}
-                decoding="async"
-                style={{ filter: 'contrast(1.08) saturate(1.12)' }}
-                className={`absolute inset-0 w-full h-full object-cover object-right select-none transition-opacity duration-700 ease-out ${
-                  isCurrent ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            );
-          })}
+          <img
+            src="/images/hero-editorial.jpg"
+            alt="Contemporary luxury residential terrace in Bengaluru with curved timber soffit, glass pavilion, olive tree and golden-hour skyline"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+            className="w-full h-full object-cover object-right select-none"
+          />
         </motion.div>
 
         {/* Cream overlay limited strictly to the area behind the text, fading out before the building */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none z-[1]"
           style={{
-            background:
-              activeSlide === 0
-                ? 'linear-gradient(90deg, rgba(244, 240, 226, 0.82) 0%, rgba(244, 240, 226, 0.45) 30%, rgba(244, 240, 226, 0) 48%)'
-                : 'linear-gradient(90deg, rgba(244, 240, 226, 0.92) 0%, rgba(244, 240, 226, 0.72) 32%, rgba(244, 240, 226, 0) 54%)',
+            background: 'linear-gradient(90deg, rgba(244, 240, 226, 0.82) 0%, rgba(244, 240, 226, 0.45) 30%, rgba(244, 240, 226, 0) 48%)',
           }}
         />
 
@@ -676,8 +656,8 @@ export default function Login({ onLogin }: LoginProps) {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="font-serif font-light text-rh-black text-[clamp(2.45rem,4.7vw,4.375rem)] leading-[1.06] tracking-[-0.015em]"
                 >
-                  {HERO_SLIDES[activeSlide].line1}
-                  <span className="block">{HERO_SLIDES[activeSlide].line2}</span>
+                  {HERO_HEADLINES[activeSlide].line1}
+                  <span className="block">{HERO_HEADLINES[activeSlide].line2}</span>
                 </motion.h1>
               </AnimatePresence>
             </div>
@@ -704,8 +684,8 @@ export default function Login({ onLogin }: LoginProps) {
               className="mt-7 sm:mt-9 flex items-center gap-3"
               onMouseEnter={() => setHeroPaused(true)}
             >
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">
-                {HERO_SLIDES.map((s, idx) => (
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero headlines">
+                {HERO_HEADLINES.map((s, idx) => (
                   <button
                     key={s.line1}
                     type="button"
@@ -723,14 +703,14 @@ export default function Login({ onLogin }: LoginProps) {
                 ))}
               </div>
               <span className="text-[11px] font-mono tracking-[0.14em] text-rh-black/65 tabular-nums ml-1">
-                0{activeSlide + 1} / 0{HERO_SLIDES.length}
+                0{activeSlide + 1} / 0{HERO_HEADLINES.length}
               </span>
               <div className="flex items-center gap-1 ml-1">
                 <button
                   type="button"
                   aria-label="Previous slide"
                   onClick={() => {
-                    setActiveSlide(prev => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+                    setActiveSlide(prev => (prev - 1 + HERO_HEADLINES.length) % HERO_HEADLINES.length);
                     setHeroPaused(true);
                   }}
                   className="w-7 h-7 inline-flex items-center justify-center text-rh-black/70 hover:text-[#0C2321] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C2321]"
@@ -741,7 +721,7 @@ export default function Login({ onLogin }: LoginProps) {
                   type="button"
                   aria-label="Next slide"
                   onClick={() => {
-                    setActiveSlide(prev => (prev + 1) % HERO_SLIDES.length);
+                    setActiveSlide(prev => (prev + 1) % HERO_HEADLINES.length);
                     setHeroPaused(true);
                   }}
                   className="w-7 h-7 inline-flex items-center justify-center text-rh-black/70 hover:text-[#0C2321] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C2321]"
@@ -764,24 +744,15 @@ export default function Login({ onLogin }: LoginProps) {
 
         {/* Mobile / Tablet crisp architectural visual below text (zero haze over the building) */}
         <div className="lg:hidden relative w-full flex-1 min-h-[360px] sm:min-h-[440px] overflow-hidden">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isCurrent = idx === activeSlide;
-            return (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                aria-hidden={!isCurrent}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                fetchPriority={idx === 0 ? 'high' : 'auto'}
-                decoding="async"
-                style={{ filter: 'contrast(1.08) saturate(1.12)' }}
-                className={`absolute inset-0 w-full h-full object-cover object-[72%_center] select-none transition-opacity duration-700 ease-out ${
-                  isCurrent ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            );
-          })}
+          <img
+            src="/images/hero-editorial.jpg"
+            alt="Contemporary luxury residential terrace in Bengaluru with curved timber soffit, glass pavilion, olive tree and golden-hour skyline"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center] select-none"
+          />
           <div
             className="absolute inset-x-0 top-0 h-12 pointer-events-none"
             style={{
