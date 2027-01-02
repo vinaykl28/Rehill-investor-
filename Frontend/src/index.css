@@ -145,7 +145,7 @@
   letter-spacing: -0.02em;
   line-height: 1.12;
 }
-.tabular { font-variant-numeric: tabular-nums; }
+.tabular { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------------
    Navigation

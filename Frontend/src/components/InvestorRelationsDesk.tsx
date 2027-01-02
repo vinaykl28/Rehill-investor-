@@ -496,7 +496,7 @@ export default function InvestorRelationsDesk({
           <div key={item.label} className="lux-card p-5 flex items-center justify-between">
             <div>
               <p className="text-[10px] uppercase tracking-[0.18em] text-redhill-muted font-medium">{item.label}</p>
-              <p className="font-serif text-2xl sm:text-3xl text-rh-black font-light mt-1 tabular">{item.value}</p>
+              <p className="font-sans text-2xl sm:text-3xl text-rh-black font-normal mt-1 tabular">{item.value}</p>
             </div>
             <item.icon className="w-4 h-4 text-[#0C2321]/70" />
           </div>

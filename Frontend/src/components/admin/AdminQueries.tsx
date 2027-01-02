@@ -277,7 +277,7 @@ export default function AdminQueries({ showToast }: { showToast?: (msg: string, 
         ].map((s) => (
           <div key={s.label} className="lux-card p-4">
             <p className="text-[10px] uppercase tracking-[0.18em] text-redhill-muted font-medium">{s.label}</p>
-            <p className={`font-serif text-2xl mt-1 tabular ${s.alert ? 'text-red-700' : 'text-rh-black'}`}>
+            <p className={`font-sans text-2xl mt-1 tabular ${s.alert ? 'text-red-700' : 'text-rh-black'}`}>
               {s.value}
             </p>
           </div>

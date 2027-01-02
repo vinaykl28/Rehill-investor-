@@ -346,21 +346,21 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               <div className="bg-rh-soft-ivory border border-redhill-line rounded-xs grid grid-cols-3 divide-x divide-redhill-line">
                 <div className="px-2.5 sm:px-4 py-2.5 sm:py-3">
                   <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-redhill-muted truncate">Milestones</p>
-                  <p className="font-serif text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
+                  <p className="font-sans text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
                     {milestones.filter(m => m.status === 'completed').length}/{milestones.length}
                     <span className="text-[10px] sm:text-[11px] font-sans font-normal text-redhill-muted ml-1">Done</span>
                   </p>
                 </div>
                 <div className="px-2.5 sm:px-4 py-2.5 sm:py-3">
                   <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-redhill-muted truncate">Approvals</p>
-                  <p className="font-serif text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
+                  <p className="font-sans text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
                     {docMilestones.length + approvalMilestones.length}
                     <span className="text-[10px] sm:text-[11px] font-sans font-normal text-redhill-muted ml-1">Filed</span>
                   </p>
                 </div>
                 <div className="px-2.5 sm:px-4 py-2.5 sm:py-3">
                   <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-redhill-muted truncate">Ledger</p>
-                  <p className="font-serif text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
+                  <p className="font-sans text-sm sm:text-lg font-medium text-redhill-charcoal tabular mt-0.5 truncate">
                     {ledgerEntries.length}
                     <span className="text-[10px] sm:text-[11px] font-sans font-normal text-redhill-muted ml-1">Audited</span>
                   </p>
@@ -372,7 +372,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="eyebrow text-redhill-muted">Overall Construction Progress</span>
-                  <span className="font-serif text-2xl text-redhill-charcoal tracking-tight tabular">{project.completion_percentage}%</span>
+                  <span className="font-sans text-2xl text-redhill-charcoal tracking-tight tabular">{project.completion_percentage}%</span>
                 </div>
                 <div className="w-full bg-redhill-sand h-1.5 rounded-full overflow-hidden">
                   <motion.div
@@ -391,19 +391,19 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                 </div>
                 <div className="bg-white border border-redhill-line rounded-xs p-3">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted mb-1">Investment</p>
-                  <p className="font-serif text-base text-redhill-charcoal tabular">
+                  <p className="font-sans text-base text-redhill-charcoal tabular">
                     {project.investment_amount ? formatCurrency(project.investment_amount) : (project.contribution || 'N/A')}
                   </p>
                 </div>
                 <div className="bg-white border border-redhill-line rounded-xs p-3">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted mb-1">Allotted Area</p>
-                  <p className="font-serif text-base text-redhill-charcoal tabular">
+                  <p className="font-sans text-base text-redhill-charcoal tabular">
                     {project.allotted_sqft ? `${project.allotted_sqft.toLocaleString('en-IN')} sqft` : 'N/A'}
                   </p>
                 </div>
                 <div className="bg-white border border-redhill-line rounded-xs p-3">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted mb-1">Buy Rate</p>
-                  <p className="font-serif text-base text-redhill-charcoal tabular">
+                  <p className="font-sans text-base text-redhill-charcoal tabular">
                     {project.price_at_investment ? `₹${project.price_at_investment.toLocaleString('en-IN')}/sqft` : 'N/A'}
                   </p>
                 </div>
@@ -414,11 +414,11 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                   <div className="flex justify-between items-center text-xs">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mb-0.5">Prevailing Rate</p>
-                      <p className="font-serif text-base text-redhill-gold-soft tabular">₹{project.market_price_per_sqft.toLocaleString('en-IN')}/sqft</p>
+                      <p className="font-sans text-base text-redhill-gold-soft tabular">₹{project.market_price_per_sqft.toLocaleString('en-IN')}/sqft</p>
                     </div>
                     <div className="text-right">
                       <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mb-0.5">Current Value</p>
-                      <p className="font-serif text-base text-redhill-gold-soft tabular">{formatCurrency(project.allotted_sqft * project.market_price_per_sqft)}</p>
+                      <p className="font-sans text-base text-redhill-gold-soft tabular">{formatCurrency(project.allotted_sqft * project.market_price_per_sqft)}</p>
                     </div>
                   </div>
                   
@@ -428,7 +428,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                     return (
                       <div className="flex justify-between items-center pt-2.5 border-t border-white/15 text-xs">
                         <span className="text-white/70">Net Capital Change</span>
-                        <span className={`font-serif font-medium tabular ${gain >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                        <span className={`font-sans font-medium tabular ${gain >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                           {gain >= 0 ? '+' : ''}{formatCurrency(gain)}
                           <span className="ml-1 text-[11px] font-mono">
                             ({gain >= 0 ? '+' : ''}{gainPct}%)

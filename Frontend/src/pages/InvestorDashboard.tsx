@@ -533,7 +533,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                 </div>
                 <div>
                   <p
-                    className={`font-serif text-lg sm:text-[1.65rem] tracking-tight tabular font-normal ${
+                    className={`font-sans text-lg sm:text-[1.65rem] tracking-tight tabular font-normal ${
                       stat.accent
                         ? 'text-white'
                         : 'positive' in stat
@@ -695,25 +695,25 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                         <dl className="grid grid-cols-2 gap-3 text-xs">
                           <div className="bg-white border border-redhill-line rounded-md p-3">
                             <dt className="text-[10px] uppercase tracking-[0.14em] text-redhill-muted">Total Investment</dt>
-                            <dd className="font-serif text-base font-semibold text-redhill-charcoal tabular mt-1">
+                            <dd className="font-sans text-base font-semibold text-redhill-charcoal tabular mt-1">
                               {featuredHolding.investment_amount ? formatCurrency(featuredHolding.investment_amount) : (featuredHolding.contribution || 'N/A')}
                             </dd>
                           </div>
                           <div className="bg-white border border-redhill-line rounded-md p-3">
                             <dt className="text-[10px] uppercase tracking-[0.14em] text-redhill-muted">Allocated Area</dt>
-                            <dd className="font-serif text-base font-semibold text-redhill-charcoal tabular mt-1">
+                            <dd className="font-sans text-base font-semibold text-redhill-charcoal tabular mt-1">
                               {featuredHolding.allotted_sqft ? `${formatNumber(featuredHolding.allotted_sqft)} sqft` : 'N/A'}
                             </dd>
                           </div>
                           <div className="bg-white border border-redhill-line rounded-md p-3">
                             <dt className="text-[10px] uppercase tracking-[0.14em] text-redhill-muted">Buy Rate</dt>
-                            <dd className="font-serif text-sm font-medium text-redhill-charcoal tabular mt-1">
+                            <dd className="font-sans text-sm font-medium text-redhill-charcoal tabular mt-1">
                               {featuredHolding.price_at_investment ? `₹${formatNumber(featuredHolding.price_at_investment)}/sqft` : 'N/A'}
                             </dd>
                           </div>
                           <div className="bg-white border border-redhill-line rounded-md p-3">
                             <dt className="text-[10px] uppercase tracking-[0.14em] text-emerald-700">Current Rate</dt>
-                            <dd className="font-serif text-sm font-semibold text-emerald-800 tabular mt-1">
+                            <dd className="font-sans text-sm font-semibold text-emerald-800 tabular mt-1">
                               {featuredHolding.market_price_per_sqft ? `₹${formatNumber(featuredHolding.market_price_per_sqft)}/sqft` : 'N/A'}
                             </dd>
                           </div>
@@ -1026,7 +1026,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                                 <IndianRupee className="w-3 h-3 text-redhill-gold" />
                                 Invested Capital
                               </p>
-                              <p className="font-serif text-lg text-redhill-charcoal font-medium tabular">
+                              <p className="font-sans text-lg text-redhill-charcoal font-medium tabular">
                                 {project.investment_amount ? formatCurrency(project.investment_amount) : (project.contribution || 'N/A')}
                               </p>
                             </div>
@@ -1036,14 +1036,14 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                                 <Maximize className="w-3 h-3 text-redhill-gold" />
                                 Allotted Area
                               </p>
-                              <p className="font-serif text-lg text-redhill-charcoal font-medium tabular">
+                              <p className="font-sans text-lg text-redhill-charcoal font-medium tabular">
                                 {project.allotted_sqft ? `${formatNumber(project.allotted_sqft)} sqft` : 'N/A'}
                               </p>
                             </div>
 
                             <div className="p-3.5 rounded-xs bg-redhill-ivory border border-redhill-line">
                               <p className="text-[10px] uppercase tracking-[0.16em] text-redhill-muted mb-1">Entry Rate</p>
-                              <p className="font-serif text-base text-redhill-charcoal font-medium tabular">
+                              <p className="font-sans text-base text-redhill-charcoal font-medium tabular">
                                 {project.price_at_investment ? `₹${formatNumber(project.price_at_investment)}/sqft` : 'N/A'}
                               </p>
                               {project.investment_date && (
@@ -1056,7 +1056,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
 
                             <div className="p-3.5 rounded-xs bg-redhill-ivory border border-redhill-line">
                               <p className="text-[10px] uppercase tracking-[0.16em] text-emerald-700 mb-1">Market Rate</p>
-                              <p className="font-serif text-base text-emerald-800 font-medium tabular">
+                              <p className="font-sans text-base text-emerald-800 font-medium tabular">
                                 {project.market_price_per_sqft ? `₹${formatNumber(project.market_price_per_sqft)}/sqft` : 'N/A'}
                               </p>
                               <p className="text-[10px] text-redhill-muted mt-1 flex items-center gap-1">
@@ -1071,7 +1071,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                             <div className="p-4 bg-redhill-ink text-white rounded-xs space-y-2">
                               <div className="flex items-center justify-between">
                                 <span className="text-[10px] uppercase tracking-[0.18em] text-white/65">Current Holding Value</span>
-                                <span className="font-serif text-lg text-redhill-gold-soft font-medium tabular">
+                                <span className="font-sans text-lg text-redhill-gold-soft font-medium tabular">
                                   {formatCurrency(marketValue)}
                                 </span>
                               </div>
@@ -1280,7 +1280,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                         <td className="tabular text-emerald-800 font-medium">
                           {entry.market_price_per_sqft ? `₹${formatNumber(entry.market_price_per_sqft)}/sqft` : '—'}
                         </td>
-                        <td className="text-right tabular font-serif font-semibold text-redhill-charcoal">
+                        <td className="text-right tabular font-sans font-semibold text-redhill-charcoal">
                           {formatCurrency(entry.investment_amount || 0)}
                         </td>
                       </tr>
