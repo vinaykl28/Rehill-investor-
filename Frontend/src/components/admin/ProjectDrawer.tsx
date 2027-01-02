@@ -357,6 +357,32 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
                 <h3 className="text-redhill-charcoal font-bold text-sm">Project Milestones</h3>
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
+                    onClick={async () => {
+                      if (!window.confirm('Reset all milestones to just "Land Aggregation (Done)" and "Documentation Stage (In Progress)"?')) return;
+                      try {
+                        const res = await apiFetch('/api/admin/milestones/reset-all', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({}),
+                        });
+                        const data = await res.json();
+                        if (res.ok) {
+                          showToast(data.message || 'Milestones reset successfully', 'success');
+                          await fetchDetails(project.id);
+                          onRefreshProjects();
+                        } else {
+                          showToast(data.error || 'Failed to reset milestones', 'error');
+                        }
+                      } catch {
+                        showToast('Network error resetting milestones', 'error');
+                      }
+                    }}
+                    className="px-3 py-2 bg-white hover:bg-redhill-ivory text-redhill-charcoal text-xs font-medium border border-redhill-line rounded-none transition-colors cursor-pointer"
+                  >
+                    Reset to Default 2
+                  </button>
+                  <button
                     onClick={() => setShowMilestoneForm(!showMilestoneForm)}
                     className="px-4 py-2 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-xs font-medium uppercase tracking-[0.12em] rounded-none transition-colors flex items-center gap-1.5 cursor-pointer"
                   >

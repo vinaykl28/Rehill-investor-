@@ -498,6 +498,51 @@ export const deleteMilestone = async (req: AuthRequest, res: Response) => {
   }
 };
 
+export const resetAllMilestones = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.user || !['super_admin', 'senior_admin', 'admin'].includes(req.user.role)) {
+      return res.status(403).json({ error: 'Only administrators can reset milestones' });
+    }
+
+    const projectId = req.body?.projectId ? Number(req.body.projectId) : null;
+    const projects: any[] = projectId
+      ? await db.all('SELECT id FROM projects WHERE id = ?', projectId)
+      : await db.all('SELECT id FROM projects');
+
+    const today = new Date().toISOString().split('T')[0];
+
+    for (const p of projects) {
+      await db.run('UPDATE progress_updates SET milestone_id = NULL WHERE project_id = ?', p.id);
+      await db.run('DELETE FROM notifications WHERE project_id = ? AND milestone_id IS NOT NULL', p.id);
+      await db.run('DELETE FROM milestones WHERE project_id = ?', p.id);
+
+      await db.run(
+        `INSERT INTO milestones (
+          project_id, category, name, status, actual_completion, completion_percentage, notes, last_updated_at
+        ) VALUES (?, 'documentation', 'Land Aggregation', 'completed', ?, 100, 'Land aggregation completed', CURRENT_TIMESTAMP)`,
+        p.id,
+        today
+      );
+
+      await db.run(
+        `INSERT INTO milestones (
+          project_id, category, name, status, completion_percentage, notes, last_updated_at
+        ) VALUES (?, 'documentation', 'Documentation Stage', 'in_progress', 50, 'Documentation stage in progress', CURRENT_TIMESTAMP)`,
+        p.id
+      );
+
+      await recalculateProjectProgress(p.id);
+    }
+
+    res.json({
+      success: true,
+      message: `Reset milestones to Land Aggregation (Done) and Documentation Stage (In Progress) for ${projects.length} project(s).`,
+    });
+  } catch (e: any) {
+    res.status(400).json({ error: e.message || 'Failed to reset milestones' });
+  }
+};
+
 // Log Daily Construction Progress
 export const logDailyProgress = async (req: AuthRequest, res: Response) => {
   const {

@@ -22,6 +22,7 @@ import {
   createMilestone,
   updateMilestone,
   deleteMilestone,
+  resetAllMilestones,
   logDailyProgress,
   manualNotifyMilestone,
   testSmtpConnection,
@@ -77,6 +78,7 @@ router.get('/admin/projects/:id/milestones-with-investors', authenticateToken, i
 router.post('/admin/milestones', authenticateToken, isAdmin, createMilestone);
 router.patch('/admin/milestones/:id', authenticateToken, isAdmin, updateMilestone);
 router.delete('/admin/milestones/:id', authenticateToken, isAdmin, deleteMilestone);
+router.post('/admin/milestones/reset-all', authenticateToken, isAdmin, resetAllMilestones);
 router.post('/admin/milestones/:id/daily-progress', authenticateToken, isAdmin, logDailyProgress);
 router.post('/admin/milestones/:id/notify', authenticateToken, isAdmin, manualNotifyMilestone);
 router.post('/admin/smtp/test', authenticateToken, isAdmin, testSmtpConnection);
