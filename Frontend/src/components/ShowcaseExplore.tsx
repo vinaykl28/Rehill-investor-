@@ -686,12 +686,6 @@ export default function ShowcaseExplore({
                       <span className="w-1.5 h-1.5 rounded-full bg-redhill-red" />
                       <span>{project.badge}</span>
                     </div>
-
-                    {/* Price / Value Overlay */}
-                    <div className="absolute bottom-3.5 left-4 right-4">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-white/70 block">Starting Valuation</span>
-                      <span className="font-serif text-xl font-medium text-white tabular drop-shadow-xs">{project.priceStarting}</span>
-                    </div>
                   </div>
 
                   {/* Card Body */}
