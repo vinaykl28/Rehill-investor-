@@ -565,17 +565,24 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                   Latest Announcements
                 </h2>
                 <div className="space-y-4">
-                  {announcements.length > 0 ? announcements.map(a => (
-                    <div key={a.id} className="border-l-2 border-[#0C2321] pl-5 py-3 bg-[#FAF8F0]">
-                      <p className="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">
-                        {new Date(a.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      </p>
-                      <h3 className="font-bold text-lg text-redhill-charcoal mb-2 font-serif">{a.title}</h3>
-                      <p className="text-stone-700 text-sm leading-relaxed">{a.content}</p>
-                    </div>
-                  )) : (
-                    <p className="text-stone-500 italic text-sm">No announcements at this time.</p>
-                  )}
+                  {(() => {
+                    const oneWeekAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+                    const recentAnnouncements = announcements.filter(a => {
+                      const ts = new Date(a.date).getTime();
+                      return Number.isFinite(ts) && ts >= oneWeekAgoMs;
+                    });
+                    return recentAnnouncements.length > 0 ? recentAnnouncements.map(a => (
+                      <div key={a.id} className="border-l-2 border-[#0C2321] pl-5 py-3 bg-[#FAF8F0]">
+                        <p className="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">
+                          {new Date(a.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        </p>
+                        <h3 className="font-bold text-lg text-redhill-charcoal mb-2 font-serif">{a.title}</h3>
+                        <p className="text-stone-700 text-sm leading-relaxed">{a.content}</p>
+                      </div>
+                    )) : (
+                      <p className="text-stone-500 italic text-sm">No announcements from the past 7 days.</p>
+                    );
+                  })()}
                 </div>
               </section>
             </motion.div>

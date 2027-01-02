@@ -38,7 +38,12 @@ export const getProjectById = async (req: AuthRequest, res: Response) => {
 
     const milestones = await db.all('SELECT * FROM milestones WHERE project_id = ? ORDER BY id ASC', req.params.id);
     const updates = await db.all('SELECT * FROM progress_updates WHERE project_id = ? ORDER BY date DESC, id DESC', req.params.id);
-    const announcements = await db.all('SELECT * FROM announcements WHERE project_id = ? ORDER BY date DESC, id DESC', req.params.id);
+    const allAnnouncements = await db.all('SELECT * FROM announcements WHERE project_id = ? ORDER BY date DESC, id DESC', req.params.id);
+    const oneWeekAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const announcements = allAnnouncements.filter((a: any) => {
+      const ts = new Date(a.date).getTime();
+      return Number.isFinite(ts) && ts >= oneWeekAgoMs;
+    });
     const queries = isStaff
       ? await db.all('SELECT * FROM queries WHERE project_id = ? ORDER BY created_at ASC', req.params.id)
       : await db.all('SELECT * FROM queries WHERE user_id = ? AND project_id = ? ORDER BY created_at ASC', req.user.id, req.params.id);
