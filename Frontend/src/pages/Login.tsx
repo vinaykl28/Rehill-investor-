@@ -410,7 +410,7 @@ export default function Login({ onLogin }: LoginProps) {
             </div>
           )}
 
-          <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-xs font-medium uppercase tracking-[0.14em] rounded-none transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group">
+          <button type="submit" disabled={loading} className="btn-arrow w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-xs font-medium uppercase tracking-[0.14em] rounded-none transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group">
             {loading ? (
               <><Spinner />{authMode === 'login' ? 'Signing In…' : 'Registering…'}</>
             ) : (
@@ -889,11 +889,11 @@ export default function Login({ onLogin }: LoginProps) {
                   className="w-full h-full object-cover object-center opacity-65"
                 />
               </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C2321]/92 via-[#0C2321]/55 to-[#0C2321]/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C2321]/95 via-[#0C2321]/60 to-[#0C2321]/40" />
 
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <Logo variant="champagne" />
-                <span className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne/90 font-medium">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium">
                   Bengaluru
                 </span>
               </div>
@@ -911,9 +911,19 @@ export default function Login({ onLogin }: LoginProps) {
                 </p>
               </div>
 
-              <div className="relative z-10 pt-5 border-t border-rh-champagne/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rh-ivory/80">
-                <span>Private Client Relationship Desk</span>
-                <span className="font-mono text-rh-champagne">invest@redhillinfra.com</span>
+              <div className="relative z-10 grid grid-cols-3 gap-4 pt-5 border-t border-rh-champagne/30 text-xs">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-rh-champagne/90 font-medium">Capital Ledger</p>
+                  <p className="text-rh-ivory/95 mt-0.5 font-light">Audited Entries</p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-rh-champagne/90 font-medium">Milestones</p>
+                  <p className="text-rh-ivory/95 mt-0.5 font-light">Stage Tracking</p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-rh-champagne/90 font-medium">Concierge</p>
+                  <p className="text-rh-ivory/95 mt-0.5 font-light">Direct Desk</p>
+                </div>
               </div>
             </div>
 
@@ -921,11 +931,18 @@ export default function Login({ onLogin }: LoginProps) {
             <div ref={inlineFormRef} className="lg:col-span-6 p-7 sm:p-10 lg:p-14 flex flex-col justify-center bg-white">
               <div className="max-w-md w-full mx-auto">
                 <div className="mb-7">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-rh-champagne font-medium mb-2">Investor Access</p>
-                  <h3 className="font-serif text-[28px] sm:text-[32px] text-rh-black font-light tracking-tight leading-[1.15]">
-                    {panelHeading.title}
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#0C2321] font-bold mb-2">Investor Access</p>
+                  <h3 className="font-serif text-[26px] sm:text-[30px] text-rh-black font-light tracking-tight leading-[1.15]">
+                    {authMode === 'login' ? (
+                      <>
+                        Welcome to Your
+                        <span className="block">Private Investor Portal</span>
+                      </>
+                    ) : (
+                      panelHeading.title
+                    )}
                   </h3>
-                  <p className="text-sm text-redhill-muted mt-1.5 leading-relaxed">
+                  <p className="text-sm text-redhill-muted mt-2 leading-relaxed">
                     {panelHeading.sub}
                   </p>
                 </div>
