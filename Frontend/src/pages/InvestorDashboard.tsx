@@ -30,8 +30,9 @@ interface InvestorDashboardProps {
   onLogout: () => void;
 }
 
-function formatNumber(n: number): string {
-  return n.toLocaleString('en-IN');
+function formatNumber(n: number | string | undefined | null): string {
+  const num = Number(n || 0);
+  return (isNaN(num) ? 0 : num).toLocaleString('en-IN');
 }
 
 function buildProjectStages(project: Project): Milestone[] {
@@ -192,11 +193,11 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
 
   const loading = loadingProjects;
 
-  const totalInvestment = projects.reduce((sum, p) => sum + (p.investment_amount || 0), 0);
-  const totalSqft = projects.reduce((sum, p) => sum + (p.allotted_sqft || 0), 0);
-  const totalMarketValue = projects.reduce((sum, p) => sum + ((p.allotted_sqft || 0) * (p.market_price_per_sqft || 0)), 0);
+  const totalInvestment = projects.reduce((sum, p) => sum + (Number(p.investment_amount) || 0), 0);
+  const totalSqft = projects.reduce((sum, p) => sum + (Number(p.allotted_sqft) || 0), 0);
+  const totalMarketValue = projects.reduce((sum, p) => sum + ((Number(p.allotted_sqft) || 0) * (Number(p.market_price_per_sqft) || 0)), 0);
   const avgCompletion = projects.length > 0
-    ? Math.round(projects.reduce((sum, p) => sum + p.completion_percentage, 0) / projects.length)
+    ? Math.round(projects.reduce((sum, p) => sum + (Number(p.completion_percentage) || 0), 0) / projects.length)
     : 0;
 
   const appreciation = totalMarketValue - totalInvestment;
@@ -206,8 +207,8 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
 
   const chartData = projects.map(p => ({
     name: p.name,
-    Investment: p.investment_amount || 0,
-    Value: (p.allotted_sqft || 0) * (p.market_price_per_sqft || 0)
+    Investment: Number(p.investment_amount) || 0,
+    Value: (Number(p.allotted_sqft) || 0) * (Number(p.market_price_per_sqft) || 0)
   }));
 
   const allMilestones = useMemo(() => {
@@ -247,11 +248,11 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
       p.name,
       p.location,
       p.investment_date ? formatDate(p.investment_date) : 'N/A',
-      p.investment_amount || 0,
-      p.allotted_sqft || 0,
-      p.price_at_investment || 0,
-      p.market_price_per_sqft || 0,
-      (p.allotted_sqft || 0) * (p.market_price_per_sqft || 0)
+      Number(p.investment_amount) || 0,
+      Number(p.allotted_sqft) || 0,
+      Number(p.price_at_investment) || 0,
+      Number(p.market_price_per_sqft) || 0,
+      (Number(p.allotted_sqft) || 0) * (Number(p.market_price_per_sqft) || 0)
     ]);
 
     const csvContent = [
@@ -517,7 +518,7 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
               <Reveal
                 key={stat.label}
                 delay={idx * 0.04}
-                className={`p-4 sm:p-6 rounded-xs border flex flex-col justify-between min-h-[124px] sm:min-h-[144px] ${
+                className={`p-4 sm:p-6 rounded-xs border flex flex-col justify-between min-h-[124px] sm:min-h-[144px] min-w-0 overflow-hidden ${
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   stat.accent
@@ -531,9 +532,9 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                   </span>
                   <stat.icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${stat.accent ? 'text-redhill-gold-soft' : 'text-redhill-gold'}`} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p
-                    className={`font-sans text-lg sm:text-[1.65rem] tracking-tight tabular font-normal ${
+                    className={`font-sans text-lg sm:text-[1.5rem] xl:text-[1.65rem] tracking-tight tabular font-normal whitespace-nowrap truncate ${
                       stat.accent
                         ? 'text-white'
                         : 'positive' in stat

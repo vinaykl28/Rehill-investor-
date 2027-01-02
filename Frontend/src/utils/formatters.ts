@@ -3,18 +3,25 @@ export function formatCurrency(amount: number | string | undefined | null): stri
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
   if (isNaN(num)) return '';
 
-  if (num >= 10000000) {
-    return `₹${(num / 10000000).toFixed(2)} Cr`;
+  const sign = num < 0 ? '-' : '';
+  const abs = Math.abs(num);
+
+  if (abs >= 10000000) {
+    const cr = abs / 10000000;
+    const formattedCr = cr >= 1000
+      ? cr.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : cr.toFixed(2);
+    return `${sign}₹${formattedCr} Cr`;
   }
-  if (num >= 100000) {
-    return `₹${(num / 100000).toFixed(2)} L`;
+  if (abs >= 100000) {
+    return `${sign}₹${(abs / 100000).toFixed(2)} L`;
   }
-  
-  return new Intl.NumberFormat('en-IN', {
+
+  return `${sign}${new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0
-  }).format(num);
+  }).format(abs)}`;
 }
 
 export function formatRelativeTime(dateString: string | undefined | null): string {
