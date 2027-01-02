@@ -3,6 +3,24 @@ import db from '../db.js';
 import { AuthRequest } from '../middlewares/auth.middleware.js';
 import { getNotificationLogs, markInvestorNotificationsRead } from '../services/notification.service.js';
 
+function toNum(val: unknown): number {
+  if (val === null || val === undefined || val === '') return 0;
+  const n = Number(val);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function normalizeInvestorProject(p: any) {
+  if (!p) return p;
+  return {
+    ...p,
+    investment_amount: toNum(p.investment_amount),
+    allotted_sqft: toNum(p.allotted_sqft),
+    market_price_per_sqft: toNum(p.market_price_per_sqft),
+    price_at_investment: toNum(p.price_at_investment),
+    completion_percentage: toNum(p.completion_percentage),
+  };
+}
+
 export const getProjects = async (req: AuthRequest, res: Response) => {
   if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
 
@@ -12,7 +30,7 @@ export const getProjects = async (req: AuthRequest, res: Response) => {
     JOIN investor_projects ip ON p.id = ip.project_id 
     WHERE ip.user_id = ?
   `, req.user.id);
-  res.json(projects);
+  res.json(projects.map(normalizeInvestorProject));
 };
 
 export const getProjectById = async (req: AuthRequest, res: Response) => {
@@ -29,11 +47,14 @@ export const getProjectById = async (req: AuthRequest, res: Response) => {
 
     if (access && project) {
       project.contribution = access.contribution;
-      project.investment_amount = access.investment_amount;
-      project.allotted_sqft = access.allotted_sqft;
-      project.market_price_per_sqft = access.market_price_per_sqft;
-      project.price_at_investment = access.price_at_investment;
+      project.investment_amount = toNum(access.investment_amount);
+      project.allotted_sqft = toNum(access.allotted_sqft);
+      project.market_price_per_sqft = toNum(access.market_price_per_sqft);
+      project.price_at_investment = toNum(access.price_at_investment);
       project.investment_date = access.investment_date;
+    }
+    if (project) {
+      project.completion_percentage = toNum(project.completion_percentage);
     }
 
     const milestones = await db.all('SELECT * FROM milestones WHERE project_id = ? ORDER BY id ASC', req.params.id);
@@ -97,7 +118,13 @@ export const getInvestorLedger = async (req: AuthRequest, res: Response) => {
     const entries = isStaff
       ? await db.all('SELECT * FROM ledger WHERE project_id = ? ORDER BY transaction_date DESC', projectId)
       : await db.all('SELECT * FROM ledger WHERE project_id = ? AND user_id = ? ORDER BY transaction_date DESC', projectId, userId);
-    res.json(entries);
+    res.json(entries.map((e: any) => ({
+      ...e,
+      investment_amount: toNum(e.investment_amount),
+      allotted_sqft: toNum(e.allotted_sqft),
+      price_at_investment: toNum(e.price_at_investment),
+      market_price_per_sqft: toNum(e.market_price_per_sqft),
+    })));
   } catch (e: any) {
     res.status(500).json({ error: e.message });
   }

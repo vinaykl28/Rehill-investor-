@@ -216,15 +216,15 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
       {/* ================================================================= */}
       <main className={`flex-1 flex flex-col min-h-screen relative min-w-0 ${sidebarContent ? 'md:pl-[272px]' : ''}`}>
         {!sidebarContent && (
-          <header className="bg-rh-ivory/95 backdrop-blur-md border-b border-rh-champagne/35 sticky top-0 z-40">
-            <div className="page-container h-16 md:h-[76px] grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <header className="bg-[#FAF8F0]/95 backdrop-blur-md border-b border-rh-champagne/30 sticky top-0 z-40">
+            <div className="page-container h-14 md:h-16 grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
               <Link to={isInvestor ? '/dashboard' : '/admin'} aria-label="Redhill Infra — portal home" className="justify-self-start shrink-0">
                 <Logo />
               </Link>
 
               {/* Desktop navigation */}
               {isInvestor ? (
-                <nav aria-label="Investor" className="hidden lg:flex items-center justify-center gap-7 xl:gap-9 justify-self-center">
+                <nav aria-label="Investor" className="hidden lg:flex items-center justify-center gap-7 xl:gap-8 justify-self-center">
                   {INVESTOR_NAV.map(item => {
                     const active = isActive(item);
                     return (
@@ -232,8 +232,8 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                         key={item.label}
                         to={`${item.to}${item.hash}`}
                         aria-current={active ? 'page' : undefined}
-                        className={`nav-link text-[13px] tracking-[0.06em] whitespace-nowrap transition-colors duration-300 ${
-                          active ? 'text-rh-forest font-semibold' : 'text-redhill-muted hover:text-rh-forest'
+                        className={`nav-link text-[13px] tracking-[0.02em] whitespace-nowrap transition-colors duration-300 ${
+                          active ? 'text-[#0C2321] font-semibold' : 'text-redhill-muted hover:text-[#0C2321]'
                         }`}
                       >
                         {item.label}
@@ -251,7 +251,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                 </Link>
               )}
 
-              <div className="flex items-center justify-end gap-2 justify-self-end">
+              <div className="flex items-center justify-end gap-2.5 justify-self-end">
                 {/* Investor Notifications Bell */}
                 {isInvestor && (
                   <div ref={notificationsRef} className="relative">
@@ -263,11 +263,11 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                       }}
                       aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} new)` : ''}`}
                       aria-expanded={notificationsOpen}
-                      className="relative w-10 h-10 inline-flex items-center justify-center rounded-none border border-[#0C2321]/30 hover:border-[#0C2321] bg-[#FAF8F0] text-[#0C2321] transition-colors cursor-pointer"
+                      className="relative w-9 h-9 inline-flex items-center justify-center rounded-sm border border-rh-champagne/60 hover:border-[#0C2321]/50 bg-white/70 text-[#0C2321] transition-colors cursor-pointer"
                     >
                       <Bell className="w-4 h-4" />
                       {unreadCount > 0 && (
-                        <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-redhill-red text-white text-[10px] font-semibold flex items-center justify-center shadow-sm">
+                        <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0C2321] text-white text-[9px] font-semibold flex items-center justify-center">
                           {unreadCount > 9 ? '9+' : unreadCount}
                         </span>
                       )}
@@ -361,14 +361,13 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
                     onClick={() => setProfileOpen(o => !o)}
                     aria-haspopup="menu"
                     aria-expanded={profileOpen}
-                    className="btn-press flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-none border border-[#0C2321]/30 hover:border-[#0C2321] bg-[#FAF8F0] cursor-pointer"
+                    className="btn-press flex items-center gap-2.5 pl-1.5 pr-2.5 h-9 rounded-sm border border-rh-champagne/60 hover:border-[#0C2321]/50 bg-white/70 cursor-pointer"
                   >
-                    <span className="w-8 h-8 rounded-full bg-redhill-charcoal text-white flex items-center justify-center text-[11px] font-semibold tracking-wide">
+                    <span className="w-6 h-6 rounded-full bg-[#0C2321] text-white flex items-center justify-center text-[10px] font-semibold tracking-wide">
                       {initials}
                     </span>
                     <span className="text-left hidden xl:block">
                       <span className="block text-xs font-medium text-redhill-charcoal leading-none">{displayName}</span>
-                      <span className="block text-[10px] text-redhill-gold uppercase tracking-[0.16em] mt-1">{displayRole}</span>
                     </span>
                     <ChevronDown className={`w-3.5 h-3.5 text-redhill-muted transition-transform duration-300 ${profileOpen ? 'rotate-180' : ''}`} />
                   </button>

@@ -298,8 +298,8 @@ export const addSubInvestment = async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ error: 'Investor not assigned to this project' });
     }
 
-    const newAmount = (existing.investment_amount || 0) + Number(investment_amount || 0);
-    const newSqft = (existing.allotted_sqft || 0) + Number(allotted_sqft || 0);
+    const newAmount = Number(existing.investment_amount || 0) + Number(investment_amount || 0);
+    const newSqft = Number(existing.allotted_sqft || 0) + Number(allotted_sqft || 0);
     const newPrice = Number(market_price_per_sqft || price_at_investment || existing.market_price_per_sqft || 0);
 
     await db.run(`
