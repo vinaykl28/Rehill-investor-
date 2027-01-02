@@ -48,7 +48,7 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
 
   // Milestone form state
   const [showMilestoneForm, setShowMilestoneForm] = useState(false);
-  const [mCategory, setMCategory] = useState<MilestoneCategory>('documentation');
+  const [mCategory, setMCategory] = useState<MilestoneCategory>('construction');
   const [mName, setMName] = useState('');
   const [mStatus, setMStatus] = useState<MilestoneStatus>('pending');
   const [mStartDate, setMStartDate] = useState('');
