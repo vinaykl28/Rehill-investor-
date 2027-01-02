@@ -62,13 +62,13 @@ export default function InvestorManager() {
           <h1 className="text-3xl font-bold text-redhill-charcoal font-serif">Investor Accounts</h1>
           <p className="text-redhill-muted mt-1">Manage investor access, project assignments, and financial data.</p>
         </div>
-        <div className="flex gap-4">
-          <button className="bg-[#FBF9F5] border border-redhill-line text-redhill-charcoal px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-redhill-sand/70 transition-all cursor-pointer">
-            <Plus className="w-5 h-5" />
+        <div className="flex gap-3">
+          <button className="btn-secondary py-2.5 px-5">
+            <Plus className="w-4 h-4" />
             Assign to Project
           </button>
-          <button className="bg-redhill-red text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg  hover:bg-red-700 transition-all cursor-pointer">
-            <UserPlus className="w-5 h-5" />
+          <button className="btn-primary py-2.5 px-5">
+            <UserPlus className="w-4 h-4" />
             Add Investor
           </button>
         </div>
@@ -76,13 +76,13 @@ export default function InvestorManager() {
 
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
         <div className="relative flex-1">
-          <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-stone-500" />
+          <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-redhill-muted" />
           <input
             type="text"
             placeholder="Search investors by name, email, or login ID..."
             value={investorSearch}
             onChange={(e) => { setInvestorSearch(e.target.value); setInvestorPage(1); }}
-            className="w-full pl-12 pr-4 py-3 bg-white border border-redhill-line rounded-xl outline-none text-redhill-charcoal focus:bg-[#FBF9F5] focus:border-redhill-red/40 transition-all"
+            className="field field-icon-left"
           />
         </div>
       </div>
@@ -96,11 +96,11 @@ export default function InvestorManager() {
           onAction={investorSearch ? () => setInvestorSearch('') : () => {}}
         />
       ) : (
-        <div className="bg-white rounded-2xl border border-redhill-line shadow-lg overflow-hidden">
+        <div className="lux-card overflow-hidden">
           <div className="max-h-[500px] overflow-y-auto overflow-x-auto">
-            <table className="w-full text-left min-w-[800px]">
+            <table className="table-lux min-w-[800px]">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#252A35] border-b border-redhill-line">
+                <tr>
                   <th className="px-6 py-4 text-xs font-bold text-redhill-muted uppercase tracking-widest">Investor</th>
                   <th className="px-6 py-4 text-xs font-bold text-redhill-muted uppercase tracking-widest">Login ID</th>
                   <th className="px-6 py-4 text-xs font-bold text-redhill-muted uppercase tracking-widest">Contact</th>

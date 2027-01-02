@@ -49,16 +49,16 @@ export default function InvestmentLedger({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-redhill-line p-6 space-y-4 shadow-lg">
+      <div className="lux-card p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-stone-500 absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-redhill-muted absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={ledgerSearch}
               onChange={(e) => setLedgerSearch(e.target.value)}
               placeholder="Search ledger by investor name, ID, project, or notes..."
-              className="w-full bg-[#FBF9F5] border border-redhill-line rounded-xl pl-11 pr-4 py-2.5 text-sm text-redhill-charcoal placeholder-stone-400 focus:outline-none focus:bg-redhill-sand/70 focus:border-redhill-red/40"
+              className="w-full bg-[#FAF8F0] border border-redhill-line rounded-none pl-11 pr-4 py-2.5 text-sm text-redhill-charcoal placeholder-stone-400 focus:outline-none focus:bg-white focus:border-[#0C2321]"
             />
             {ledgerSearch && (
               <button onClick={() => setLedgerSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-redhill-charcoal">
@@ -71,7 +71,7 @@ export default function InvestmentLedger({
             <select
               value={ledgerProjectFilter}
               onChange={(e) => setLedgerProjectFilter(e.target.value)}
-              className="bg-[#FBF9F5] border border-redhill-line text-stone-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-redhill-red/40"
+              className="bg-[#FAF8F0] border border-redhill-line text-redhill-charcoal text-sm rounded-none px-4 py-2.5 outline-none focus:border-[#0C2321]"
             >
               <option value="all" className="bg-white">All Projects</option>
               {projects.map((p) => (
@@ -82,7 +82,7 @@ export default function InvestmentLedger({
             <select
               value={ledgerTypeFilter}
               onChange={(e) => setLedgerTypeFilter(e.target.value)}
-              className="bg-[#FBF9F5] border border-redhill-line text-stone-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-redhill-red/40"
+              className="bg-[#FAF8F0] border border-redhill-line text-redhill-charcoal text-sm rounded-none px-4 py-2.5 outline-none focus:border-[#0C2321]"
             >
               <option value="all" className="bg-white">All Types</option>
               <option value="initial_assignment" className="bg-white">Initial Assignment</option>

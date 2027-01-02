@@ -40,17 +40,15 @@ export default function ProjectManager() {
           <h1 className="text-3xl font-bold text-redhill-charcoal font-serif">Project Management</h1>
           <p className="text-redhill-muted mt-1">Create and manage Redhill infrastructure projects.</p>
         </div>
-        <button
-          className="bg-redhill-red text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg  hover:bg-red-700 transition-all cursor-pointer"
-        >
-          <Plus className="w-5 h-5" />
+        <button className="btn-primary py-2.5 px-5">
+          <Plus className="w-4 h-4" />
           New Project
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {projects.map(p => (
-          <div key={p.id} className="bg-white rounded-2xl border border-redhill-line shadow-lg overflow-hidden flex flex-col hover:border-redhill-line transition-all">
+          <div key={p.id} className="lux-card lux-card-hover overflow-hidden flex flex-col">
             <div className="h-40 relative">
               <img
                 src={getAssetUrl(p.image_url, p.id)}

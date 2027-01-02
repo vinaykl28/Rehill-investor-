@@ -97,15 +97,15 @@ export default function AdminOverview({
   return (
     <div className="space-y-5">
       {/* 1. Quiet Editorial Header */}
-      <div className="bg-white border border-redhill-line rounded-lg px-5 py-5 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#FAF8F0] border border-rh-champagne/40 rounded-xs px-5 py-5 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-redhill-muted font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#0C2321] font-bold">
             Administration · {roleMeta?.badge || 'Staff'}
           </p>
-          <h1 className="text-2xl font-normal text-redhill-charcoal tracking-tight">
+          <h1 className="font-serif text-2xl sm:text-3xl font-light text-rh-black tracking-tight">
             Welcome, {user?.name || user?.email || 'Administrator'}
           </h1>
-          <p className="text-xs sm:text-sm text-redhill-muted">
+          <p className="text-xs sm:text-sm text-redhill-muted font-light">
             Portfolio oversight, investor allocations, and site progress updates.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function AdminOverview({
           {!isSiteManager && !isSupportAgent && onNewProject && (
             <button
               onClick={onNewProject}
-              className="bg-redhill-red hover:bg-red-700 text-white font-medium px-4 py-2 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer text-xs sm:text-sm"
+              className="bg-[#0C2321] hover:bg-[#133330] text-rh-ivory font-medium px-4 py-2.5 rounded-none transition-colors flex items-center gap-1.5 cursor-pointer text-xs uppercase tracking-[0.12em]"
             >
               <Plus className="w-4 h-4" />
               <span>New Project</span>
@@ -124,9 +124,9 @@ export default function AdminOverview({
           {(isSuperAdmin || isFinancialOfficer) && onNewInvestor && (
             <button
               onClick={onNewInvestor}
-              className="bg-white hover:bg-redhill-ivory text-redhill-charcoal font-medium px-4 py-2 rounded-md border border-redhill-line transition-colors flex items-center gap-1.5 cursor-pointer text-xs sm:text-sm"
+              className="bg-white hover:bg-[#F6F0D8] text-[#0C2321] font-medium px-4 py-2.5 rounded-none border border-[#0C2321]/35 hover:border-[#0C2321] transition-colors flex items-center gap-1.5 cursor-pointer text-xs uppercase tracking-[0.12em]"
             >
-              <UserPlus className="w-4 h-4 text-redhill-muted" />
+              <UserPlus className="w-4 h-4 text-[#0C2321]" />
               <span>Add Investor</span>
             </button>
           )}

@@ -578,10 +578,10 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
             key={item.id}
             onClick={() => { setActiveView(item.id as any); closeMenu(); }}
             className={cn(
-              "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium text-xs sm:text-sm cursor-pointer",
+              "w-full flex items-center gap-3 px-4 py-3 rounded-none transition-all font-medium text-xs sm:text-sm cursor-pointer",
               isActive
                 ? "bg-[#0C2321] text-rh-ivory shadow-xs border border-[#0C2321] font-semibold"
-                : "text-stone-700 hover:text-redhill-charcoal hover:bg-redhill-sand/70 border border-transparent"
+                : "text-redhill-charcoal/80 hover:text-[#0C2321] hover:bg-[#FAF8F0] border border-transparent"
             )}
           >
             <item.icon className={cn("w-4 h-4", isActive ? "text-redhill-gold-soft" : "text-redhill-muted")} />
@@ -632,7 +632,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
               {!isSiteManager && (
                 <button
                   onClick={() => setShowProjectModal(true)}
-                  className="bg-redhill-red hover:bg-red-700 text-white px-4 py-2.5 rounded-md font-medium flex items-center gap-2 transition-colors cursor-pointer text-xs sm:text-sm"
+                  className="bg-[#0C2321] hover:bg-[#133330] text-rh-ivory px-5 py-2.5 rounded-none font-medium flex items-center gap-2 transition-colors cursor-pointer text-xs uppercase tracking-[0.12em]"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>New Project</span>
