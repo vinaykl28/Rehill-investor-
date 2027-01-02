@@ -185,7 +185,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
             </button>
           </div>
 
-          <aside className="hidden md:flex w-[272px] bg-white border-r border-redhill-line flex-col sticky top-0 h-screen flex-shrink-0 z-30">
+          <aside className="hidden md:flex w-[272px] bg-white border-r border-redhill-line flex-col md:fixed md:inset-y-0 md:left-0 h-screen flex-shrink-0 z-30">
             <div className="h-20 px-6 border-b border-redhill-line flex items-center">
               <Logo />
             </div>
@@ -214,7 +214,7 @@ export default function Layout({ user, onLogout, sidebarContent, children }: Lay
       {/* ================================================================= */}
       {/* MAIN COLUMN                                                        */}
       {/* ================================================================= */}
-      <main className="flex-1 flex flex-col min-h-screen relative min-w-0">
+      <main className={`flex-1 flex flex-col min-h-screen relative min-w-0 ${sidebarContent ? 'md:pl-[272px]' : ''}`}>
         {!sidebarContent && (
           <header className="bg-rh-ivory/95 backdrop-blur-md border-b border-rh-champagne/35 sticky top-0 z-40">
             <div className="page-container h-16 md:h-[76px] grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
