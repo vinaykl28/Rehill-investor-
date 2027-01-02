@@ -501,12 +501,12 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                 <div className="flex items-center justify-between mb-8">
                   <h2 className="text-2xl font-bold text-redhill-charcoal flex items-center gap-3 font-serif">
                     <Building2 className="text-redhill-red w-6 h-6" />
-                    Construction Milestones
+                    Project Milestones
                   </h2>
                 </div>
 
                 <div className="space-y-4">
-                  {constructionMilestones.map((m, idx) => (
+                  {(milestones.length > 0 ? milestones : constructionMilestones).map((m, idx) => (
                     <div key={m.id} className="lux-card lux-card-hover p-6">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div className="flex items-start gap-4">
