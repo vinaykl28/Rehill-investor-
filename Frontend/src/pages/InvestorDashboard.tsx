@@ -3,9 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { User, Project, Milestone, LedgerEntry, NotificationLog } from '../types';
 import { Link, useLocation, Navigate } from 'react-router-dom';
 import {
-  MapPin, TrendingUp, ChevronRight, ChevronDown,
-  Maximize, Calendar,
-  Building2, Phone, Download, FileText,
+  MapPin, ChevronRight, ChevronDown,
+  Phone, Download, FileText,
   BookOpen, ArrowUpRight, Filter, Bell, CheckCheck, LayoutDashboard
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -167,12 +166,6 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
   const totalInvestment = projects.reduce((sum, p) => sum + (Number(p.investment_amount) || 0), 0);
   const totalSqft = projects.reduce((sum, p) => sum + (Number(p.allotted_sqft) || 0), 0);
   const totalMarketValue = projects.reduce((sum, p) => sum + ((Number(p.allotted_sqft) || 0) * (Number(p.market_price_per_sqft) || 0)), 0);
-  const avgCompletion = projects.length > 0
-    ? Math.round(projects.reduce((sum, p) => sum + (Number(p.completion_percentage) || 0), 0) / projects.length)
-    : 0;
-
-  const appreciation = totalMarketValue - totalInvestment;
-  const appreciationPercent = totalInvestment > 0 ? ((appreciation / totalInvestment) * 100).toFixed(1) : '0.0';
 
   const allNotifications = notificationData?.notifications || [];
 
@@ -435,18 +428,27 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
               {/* Left: Core Wealth Figures */}
               <div className="lg:col-span-6 space-y-6">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A47E] font-medium">
-                    Total Portfolio Value
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A47E] font-medium">
+                      Current Portfolio Value
+                    </p>
+                    {totalMarketValue > 0 && (
+                      <span className="px-2 py-0.5 rounded-sm bg-white/10 text-[10px] uppercase tracking-[0.12em] text-white/80">
+                        Indicative
+                      </span>
+                    )}
+                  </div>
                   <p className="font-sans text-3xl sm:text-4xl lg:text-[2.6rem] font-light tracking-tight tabular text-white mt-1.5">
                     <AnimatedNumber value={totalMarketValue} formatter={(n) => formatCurrency(Math.round(n))} />
                   </p>
                   <p className="text-xs text-white/60 mt-1">
-                    Prevailing valuation across {projects.length} {projects.length === 1 ? 'allocated development' : 'allocated developments'}
+                    {totalMarketValue > 0
+                      ? 'Indicative valuation based on prevailing market rates'
+                      : 'Prevailing market rate pending for current holdings'}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 pt-5 border-t border-white/12">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-white/12">
                   <div className="min-w-0">
                     <p className="text-[10px] uppercase tracking-[0.16em] text-white/60">Invested Capital</p>
                     <p className="font-sans text-base sm:text-lg font-medium tabular text-white mt-1 truncate">
@@ -454,18 +456,15 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
                     </p>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-white/60">Net Appreciation</p>
-                    <p className={`font-sans text-base sm:text-lg font-medium tabular mt-1 truncate ${appreciation >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>
-                      <AnimatedNumber
-                        value={appreciation}
-                        formatter={(n) => `${n >= 0 ? '+' : ''}${formatCurrency(Math.round(n))}`}
-                      />
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-white/60">Total Allotted Area</p>
+                    <p className="font-sans text-base sm:text-lg font-medium tabular text-white mt-1 truncate">
+                      <AnimatedNumber value={totalSqft} formatter={(n) => `${formatNumber(Math.round(n))} sq.ft.`} />
                     </p>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-white/60">Portfolio Growth</p>
-                    <p className={`font-sans text-base sm:text-lg font-medium tabular mt-1 truncate ${appreciation >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>
-                      {appreciation >= 0 ? '+' : ''}{appreciationPercent}%
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-white/60">Active Investments</p>
+                    <p className="font-sans text-base sm:text-lg font-medium tabular text-white mt-1 truncate">
+                      {projects.length} {projects.length === 1 ? 'Development' : 'Developments'}
                     </p>
                   </div>
                 </div>
@@ -540,46 +539,6 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
             </div>
           </Reveal>
 
-          {/* Three Compact Summary Cards Below Portfolio Card */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white border border-rh-champagne/45 rounded-sm px-5 py-4 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#66645B]">Active Investments</p>
-                <p className="font-sans text-xl font-medium text-rh-black tabular mt-1">
-                  {projects.length} {projects.length === 1 ? 'Development' : 'Developments'}
-                </p>
-                <p className="text-xs text-[#66645B] mt-0.5">{avgCompletion}% average construction progress</p>
-              </div>
-              <Building2 className="w-5 h-5 text-[#C6A47E] shrink-0" />
-            </div>
-
-            <div className="bg-white border border-rh-champagne/45 rounded-sm px-5 py-4 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#66645B]">Allotted Area</p>
-                <p className="font-sans text-xl font-medium text-rh-black tabular mt-1">
-                  <AnimatedNumber value={totalSqft} formatter={(n) => `${formatNumber(Math.round(n))} sq.ft.`} />
-                </p>
-                <p className="text-xs text-[#66645B] mt-0.5">Verified portfolio footprint</p>
-              </div>
-              <Maximize className="w-5 h-5 text-[#C6A47E] shrink-0" />
-            </div>
-
-            <a
-              href="#recent-activity"
-              className="bg-white border border-rh-champagne/45 hover:border-[#0C2321]/50 rounded-sm px-5 py-4 flex items-center justify-between gap-4 transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#66645B]">New Project Updates</p>
-                <p className="font-sans text-xl font-medium text-rh-black tabular mt-1">
-                  {unreadNotifications.length} {unreadNotifications.length === 1 ? 'Unread Update' : 'Unread Updates'}
-                </p>
-                <p className="text-xs text-[#66645B] mt-0.5">
-                  {unreadNotifications.length > 0 ? 'View recent activity below' : 'All updates reviewed'}
-                </p>
-              </div>
-              <Bell className="w-5 h-5 text-[#C6A47E] shrink-0" />
-            </a>
-          </div>
         </section>
 
         {/* ============================================================== */}
@@ -591,9 +550,15 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
               <p className="eyebrow text-[#C6A47E] mb-1">Portfolio Holdings</p>
               <h2 className="font-serif text-2xl sm:text-3xl text-rh-black font-light">Your Investments</h2>
             </div>
-            <span className="text-xs text-[#66645B] bg-white border border-rh-champagne/45 px-3.5 py-1.5 rounded-sm tabular">
-              {projects.length} {projects.length === 1 ? 'Property' : 'Properties'}
-            </span>
+            {unreadNotifications.length > 0 && (
+              <a
+                href="#recent-activity"
+                className="inline-flex items-center gap-2 text-xs text-[#0C2321] bg-white border border-rh-champagne/45 hover:border-[#0C2321]/50 px-3.5 py-1.5 rounded-sm transition-colors tabular"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0C2321]" />
+                {unreadNotifications.length} New {unreadNotifications.length === 1 ? 'Update' : 'Updates'}
+              </a>
+            )}
           </div>
 
           {loading ? (
