@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   X, CheckCircle2, Clock, AlertCircle, Hammer, Upload, Link as LinkIcon,
   Image as ImageIcon, Video, FileVideo, PlusCircle, Trash2, ChevronDown, ChevronUp,
-  Save, ExternalLink, Eye, Mail
+  Save, ExternalLink, Eye
 } from 'lucide-react';
 import { Project, Milestone, MilestoneCategory, MilestoneStatus, ProgressUpdate } from '../../types';
 import { useToast } from '../Toast';
@@ -76,7 +76,6 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
   const [editMStatus, setEditMStatus] = useState<MilestoneStatus>('pending');
   const [editMPercentage, setEditMPercentage] = useState(0);
   const [updatingMilestoneId, setUpdatingMilestoneId] = useState<number | null>(null);
-  const [notifyingMilestoneId, setNotifyingMilestoneId] = useState<number | null>(null);
 
   // Fetch project details
   useEffect(() => {
@@ -172,55 +171,6 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
       showToast('An error occurred while creating the milestone', 'error');
     } finally {
       setSubmittingMilestone(false);
-    }
-  };
-
-  const [testingSmtp, setTestingSmtp] = useState(false);
-
-  const handleTestSmtp = async () => {
-    if (testingSmtp) return;
-    setTestingSmtp(true);
-    try {
-      const res = await apiFetch('/api/admin/smtp/test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to: 'vinaykspammail@gmail.com' }),
-        timeoutMs: 60000,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        showToast(data.message || 'SMTP Verified! Test email delivered to vinaykspammail@gmail.com', 'success');
-      } else {
-        showToast(`SMTP Error: ${data.error || 'Connection failed'}`, 'error');
-      }
-    } catch (err: any) {
-      showToast(`SMTP Error: ${err?.message || 'Failed to connect'}`, 'error');
-    } finally {
-      setTestingSmtp(false);
-    }
-  };
-
-  const handleNotifyMilestone = async (milestoneId: number) => {
-    if (notifyingMilestoneId !== null) return;
-    setNotifyingMilestoneId(milestoneId);
-    try {
-      const res = await apiFetch(`/api/admin/milestones/${milestoneId}/notify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({}),
-        timeoutMs: 60000,
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        showToast(data.message || 'Milestone completion email dispatched to investors!', 'success');
-      } else {
-        showToast(`Email error: ${data.error || 'Failed to dispatch email'}`, 'error');
-      }
-    } catch (err: any) {
-      showToast(err?.message || 'Error dispatching email', 'error');
-    } finally {
-      setNotifyingMilestoneId(null);
     }
   };
 
@@ -407,22 +357,8 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
                 <h3 className="text-redhill-charcoal font-bold text-sm">Project Milestones</h3>
                 <div className="flex items-center gap-2">
                   <button
-                    type="button"
-                    disabled={testingSmtp}
-                    onClick={handleTestSmtp}
-                    className="px-3 py-2 bg-redhill-sand/70 hover:bg-emerald-50 text-emerald-800 text-xs font-bold rounded-xl border border-emerald-300 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    title="Send a live test email to vinaykspammail@gmail.com to verify Gmail SMTP"
-                  >
-                    {testingSmtp ? (
-                      <div className="w-3.5 h-3.5 border-2 border-emerald-600/30 border-t-emerald-700 rounded-full animate-spin" />
-                    ) : (
-                      <Mail className="w-3.5 h-3.5 text-emerald-700" />
-                    )}
-                    <span>{testingSmtp ? 'Testing...' : 'Test SMTP Mail'}</span>
-                  </button>
-                  <button
                     onClick={() => setShowMilestoneForm(!showMilestoneForm)}
-                    className="px-4 py-2 bg-redhill-red hover:bg-red-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-lg"
+                    className="px-4 py-2 bg-[#0C2321] hover:bg-[#133330] text-rh-ivory text-xs font-medium uppercase tracking-[0.12em] rounded-none transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <PlusCircle className="w-3.5 h-3.5" />
                     Add Milestone
@@ -637,22 +573,6 @@ export default function ProjectDrawer({ project, onClose, onRefreshProjects }: P
 
                         {/* Edit / Doc Actions */}
                         <div className="flex items-center gap-1.5 shrink-0">
-                          {m.status === 'completed' && (
-                            <button
-                              type="button"
-                              disabled={notifyingMilestoneId === m.id}
-                              onClick={() => handleNotifyMilestone(m.id)}
-                              className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg border border-emerald-300 transition-all disabled:opacity-50 cursor-pointer flex items-center gap-1 text-[10px] font-bold"
-                              title="Send/Re-send milestone completion email to investors"
-                            >
-                              {notifyingMilestoneId === m.id ? (
-                                <div className="w-3 h-3 border-2 border-emerald-600/30 border-t-emerald-700 rounded-full animate-spin" />
-                              ) : (
-                                <Mail className="w-3 h-3 text-emerald-700" />
-                              )}
-                              <span>Send Mail</span>
-                            </button>
-                          )}
                           {m.doc_url && (
                             <a
                               href={m.doc_url}
