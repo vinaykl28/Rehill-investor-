@@ -519,7 +519,7 @@ export const resetAllMilestones = async (req: AuthRequest, res: Response) => {
       await db.run(
         `INSERT INTO milestones (
           project_id, category, name, status, actual_completion, completion_percentage, notes, last_updated_at
-        ) VALUES (?, 'documentation', 'Land Aggregation', 'completed', ?, 100, 'Land aggregation completed', CURRENT_TIMESTAMP)`,
+        ) VALUES (?, 'construction', 'Land Aggregation', 'completed', ?, 100, 'Land aggregation completed', CURRENT_TIMESTAMP)`,
         p.id,
         today
       );
