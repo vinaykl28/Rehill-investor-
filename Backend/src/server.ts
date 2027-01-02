@@ -29,6 +29,7 @@ import fs from 'fs';
 import config from './config/env.js';
 import { isPg, initPostgresTables } from './db.js';
 import { seedData } from './config/seed.js';
+import { processOverdueTicketReminders } from './services/ticketNotification.service.js';
 import routes from './routes/index.js';
 
 const app = express();
@@ -117,6 +118,13 @@ async function setupDatabase() {
   }
 }
 setupDatabase();
+
+// Hourly check for overdue Investor Relations tickets
+if (config.NODE_ENV !== 'test') {
+  setInterval(() => {
+    processOverdueTicketReminders().catch(() => {});
+  }, 60 * 60 * 1000);
+}
 
 // Root Health Check
 app.get('/', (_req, res) => {

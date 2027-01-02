@@ -14,6 +14,7 @@ import Layout from '../components/Layout';
 import Skeleton from '../components/Skeleton';
 import StatusChip from '../components/StatusChip';
 import { HelpdeskMessageMenu, HelpdeskInlineEditor } from '../components/HelpdeskMessageMenu';
+import InvestorRelationsDesk from '../components/InvestorRelationsDesk';
 import { formatCurrency, formatDate, formatRelativeTime } from '../utils/formatters';
 import { apiFetch } from '../api/client';
 import { getAssetUrl } from '../config/env';
@@ -452,7 +453,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               { id: 'ledger', label: 'Receipts', labelFull: 'Receipts & Ledger', icon: IndianRupee, count: ledgerEntries.length },
               { id: 'media', label: 'Progress Photos', labelFull: 'Progress Photos', icon: ImageIcon, count: updates.length },
               { id: 'docs', label: 'Documents', labelFull: 'Documents', icon: FileText, count: docMilestones.length + approvalMilestones.length },
-              { id: 'queries', label: 'Help', labelFull: 'Help & Queries', icon: MessageCircle, count: queries.length },
+              { id: 'queries', label: 'Relations', labelFull: 'Investor Relations', icon: FileText },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -888,148 +889,9 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="max-w-4xl mx-auto"
+              className="max-w-5xl mx-auto"
             >
-              {/* Executive Support Desk Conversation Console */}
-              <div className="h-[600px] sm:h-[640px] flex flex-col bg-white rounded-2xl border border-redhill-line shadow-xl overflow-hidden">
-                {/* Support Desk Header */}
-                <div className="p-4 sm:p-5 border-b border-redhill-line bg-redhill-sand/70 flex items-center justify-between shrink-0">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 bg-redhill-red rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg border border-white/10">
-                      <MessageCircle className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="font-bold text-redhill-charcoal text-base font-serif">Redhill Executive Support Desk</h2>
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
-                          <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full" />
-                          Online
-                        </span>
-                      </div>
-                      <p className="text-xs text-redhill-muted mt-0.5">
-                        Direct inquiries for {project.name} &bull; Typical reply within a few hours
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Chat Message Stream */}
-                <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4 bg-redhill-ivory">
-                  {/* Pinned Concierge Advisory Welcome Card */}
-                  <div className="bg-white border border-redhill-line rounded-xl p-4 shadow-xs flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-lg bg-redhill-sand flex items-center justify-center text-redhill-gold shrink-0 mt-0.5">
-                      <Building2 className="w-4 h-4" />
-                    </div>
-                    <div className="text-xs space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-redhill-charcoal uppercase tracking-wider text-[10px]">
-                          Redhill Concierge Desk · {project.name}
-                        </span>
-                        <span className="text-[10px] text-redhill-muted font-mono">Pinned Advisory</span>
-                      </div>
-                      <p className="text-redhill-muted leading-relaxed">
-                        Welcome to your private executive channel for <strong className="text-redhill-charcoal">{project.name}</strong> ({project.location}). Messages sent here are routed directly to your assigned Relationship Manager and Site Engineering Lead.
-                      </p>
-                    </div>
-                  </div>
-
-                  {queries.length > 0 ? queries.map((q) => {
-                    const isInvestor = q.sender_role === 'investor';
-                    return (
-                      <div
-                        key={q.id}
-                        className={cn(
-                          "flex flex-col w-full group",
-                          isInvestor ? "items-end" : "items-start"
-                        )}
-                      >
-                        {/* Sender Info Tag */}
-                        <div className={cn(
-                          "flex items-center gap-2 mb-1 px-1",
-                          isInvestor ? "flex-row-reverse" : "flex-row"
-                        )}>
-                          <span className={cn(
-                            "text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border shadow-sm",
-                            isInvestor
-                              ? "bg-redhill-sand text-stone-700 border-redhill-line"
-                              : "bg-redhill-red/20 text-red-700 border-red-500/30"
-                          )}>
-                            {isInvestor ? 'You (Investor)' : 'Redhill Support'}
-                          </span>
-                          <span className="text-[10px] text-redhill-muted font-mono">
-                            {formatRelativeTime(q.created_at)}
-                          </span>
-                        </div>
-
-                        {/* Message Bubble */}
-                        <div className={cn(
-                          "relative p-4 max-w-[85%] sm:max-w-[75%] text-sm leading-relaxed shadow-sm break-words whitespace-pre-wrap transition-all",
-                          isInvestor
-                            ? "bg-redhill-charcoal text-white rounded-2xl rounded-tr-none border border-redhill-charcoal"
-                            : "bg-white text-redhill-charcoal border border-redhill-line rounded-2xl rounded-tl-none"
-                        )}>
-                          {editingMsgId === q.id ? (
-                            <HelpdeskInlineEditor
-                              value={editingText}
-                              onChange={setEditingText}
-                              saving={editMessageMutation.isPending}
-                              onCancel={() => { setEditingMsgId(null); setEditingText(''); }}
-                              onSave={() => {
-                                if (editingText.trim()) editMessageMutation.mutate({ msgId: q.id, message: editingText });
-                              }}
-                            />
-                          ) : (
-                            <div className="flex items-start gap-2">
-                              <p className={cn("text-[13px] sm:text-sm font-normal flex-1", isInvestor ? "text-white" : "text-redhill-charcoal")}>{q.message}</p>
-                              {isInvestor && (
-                                <HelpdeskMessageMenu
-                                  disabled={deleteMessageMutation.isPending}
-                                  onEdit={() => {
-                                    setEditingMsgId(q.id);
-                                    setEditingText(q.message);
-                                  }}
-                                  onDelete={() => deleteMessageMutation.mutate(q.id)}
-                                />
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  }) : (
-                    <div className="py-12 flex flex-col items-center justify-center text-center px-6">
-                      <div className="w-12 h-12 bg-redhill-sand/70 rounded-2xl flex items-center justify-center mb-3 border border-redhill-line">
-                        <MessageCircle className="w-6 h-6 text-redhill-muted" />
-                      </div>
-                      <h3 className="font-bold text-redhill-charcoal text-sm mb-1 font-serif">No inquiries posted yet</h3>
-                      <p className="text-xs text-redhill-muted max-w-sm">Have a question regarding construction progress, payment receipts, or allotment details? Submit a query below.</p>
-                    </div>
-                  )}
-                  <div ref={chatEndRef} />
-                </div>
-
-                {/* Input Form */}
-                <form onSubmit={handleSendMessage} className="p-4 bg-redhill-sand/70 border-t border-redhill-line flex items-center gap-3 shrink-0">
-                  <input
-                    type="text"
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                    placeholder="Ask a question regarding this boutique residence..."
-                    className="flex-1 bg-white border border-redhill-line rounded-none px-4 py-3 text-sm text-redhill-charcoal placeholder-stone-400 focus:outline-none focus:border-[#0C2321] transition-colors"
-                    disabled={sending}
-                  />
-                  <button
-                    type="submit"
-                    disabled={sending || !newMessage.trim()}
-                    className="bg-[#0C2321] hover:bg-[#133330] disabled:opacity-40 disabled:cursor-not-allowed text-rh-ivory px-6 py-3 rounded-none text-xs font-medium uppercase tracking-[0.14em] flex items-center gap-2 transition-colors cursor-pointer shrink-0"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span className="hidden sm:inline">
-                      {sending ? 'Sending...' : 'Send'}
-                    </span>
-                  </button>
-                </form>
-              </div>
+              <InvestorRelationsDesk user={user} projectId={project.id} projectName={project.name} />
             </motion.div>
           )}
 

@@ -569,7 +569,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
         { id: 'projects', label: 'Projects', icon: Building2, hidden: isSupportAgent },
         { id: 'investors', label: 'Investor Directory', icon: Users, hidden: isSiteManager || isMarketingManager || isSupportAgent },
         { id: 'ledger', label: 'Investment Ledger', icon: BookOpen, hidden: isSiteManager || isMarketingManager || isSupportAgent },
-        { id: 'queries', label: 'Inquiries & Site Visits', icon: MessageCircle },
+        { id: 'queries', label: 'Investor Relations', icon: MessageCircle },
         { id: 'admins', label: 'Staff & Roles', icon: Shield, hidden: !isSuperAdmin },
       ].filter(item => !item.hidden).map((item) => {
         const isActive = activeView === item.id;

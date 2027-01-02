@@ -20,6 +20,7 @@ import ShowcaseExplore from '../components/ShowcaseExplore';
 import InteractiveMap from '../components/InteractiveMap';
 import Reveal from '../components/Reveal';
 import AnimatedNumber from '../components/AnimatedNumber';
+import InvestorRelationsDesk from '../components/InvestorRelationsDesk';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { apiFetch } from '../api/client';
 import { getAssetUrl } from '../config/env';
@@ -1292,37 +1293,10 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
         </section>
 
         {/* ============================================================== */}
-        {/* 04 — INVESTOR CONCIERGE & SUPPORT                              */}
+        {/* 04 — INVESTOR RELATIONS                                        */}
         {/* ============================================================== */}
         <section id="support">
-          <Reveal className="band-dark rounded-lg p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-2 max-w-2xl">
-              <p className="eyebrow text-redhill-gold-soft">04 — Private Client Desk</p>
-              <h2 className="font-serif text-2xl sm:text-3xl text-white">
-                Direct communication with your Redhill relationship team.
-              </h2>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Open any project dossier to raise a project-specific query with the executive concierge desk, inspect statutory approvals, or view monthly construction progress photos.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              {projects[0] && (
-                <Link
-                  to={`/project/${projects[0].id}`}
-                  className="btn-primary py-3 px-5 text-xs uppercase tracking-[0.14em]"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Open Executive Desk
-                </Link>
-              )}
-              <a
-                href="mailto:invest@redhillinfra.com"
-                className="btn-secondary py-3 px-5 text-xs uppercase tracking-[0.14em]"
-              >
-                invest@redhillinfra.com
-              </a>
-            </div>
-          </Reveal>
+          <InvestorRelationsDesk user={user} projects={projects} />
         </section>
       </div>
     </Layout>

@@ -24,7 +24,7 @@ const INVESTOR_NAV = [
   { label: 'My Investments', to: '/dashboard', hash: '#investments' },
   { label: 'Projects', to: '/explore', hash: '' },
   { label: 'Ledger', to: '/dashboard', hash: '#ledger' },
-  { label: 'Support', to: '/dashboard', hash: '#support' },
+  { label: 'Investor Relations', to: '/dashboard', hash: '#support' },
 ];
 
 export default function Layout({ user, onLogout, sidebarContent, children }: LayoutProps) {

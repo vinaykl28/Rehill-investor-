@@ -191,6 +191,39 @@ export async function initPostgresTables() {
         used INTEGER DEFAULT 0,
         created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
       );
+
+      CREATE TABLE IF NOT EXISTS tickets (
+        id SERIAL PRIMARY KEY,
+        ticket_number VARCHAR(32) UNIQUE NOT NULL,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        project_id INTEGER REFERENCES projects(id) ON DELETE SET NULL,
+        category VARCHAR(100) NOT NULL,
+        subject VARCHAR(255) NOT NULL,
+        description TEXT NOT NULL,
+        status VARCHAR(50) DEFAULT 'open',
+        priority VARCHAR(30) DEFAULT 'normal',
+        assigned_to_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        assigned_department VARCHAR(120),
+        due_at TIMESTAMPTZ,
+        last_reminder_at TIMESTAMPTZ,
+        resolved_at TIMESTAMPTZ,
+        created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS ticket_activities (
+        id SERIAL PRIMARY KEY,
+        ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+        actor_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        actor_name VARCHAR(255),
+        actor_role VARCHAR(100),
+        activity_type VARCHAR(50) NOT NULL,
+        message TEXT,
+        attachment_url TEXT,
+        attachment_name VARCHAR(255),
+        is_internal INTEGER DEFAULT 0,
+        created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      );
     `);
     console.log('✅ PostgreSQL schemas verified / initialized.');
   } finally {
@@ -336,6 +369,39 @@ function initSqliteTables() {
       otp TEXT NOT NULL,
       expires_at DATETIME NOT NULL,
       used INTEGER DEFAULT 0,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS tickets (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ticket_number TEXT UNIQUE NOT NULL,
+      user_id INTEGER NOT NULL,
+      project_id INTEGER,
+      category TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      description TEXT NOT NULL,
+      status TEXT DEFAULT 'open',
+      priority TEXT DEFAULT 'normal',
+      assigned_to_user_id INTEGER,
+      assigned_department TEXT,
+      due_at DATETIME,
+      last_reminder_at DATETIME,
+      resolved_at DATETIME,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS ticket_activities (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ticket_id INTEGER NOT NULL,
+      actor_id INTEGER,
+      actor_name TEXT,
+      actor_role TEXT,
+      activity_type TEXT NOT NULL,
+      message TEXT,
+      attachment_url TEXT,
+      attachment_name TEXT,
+      is_internal INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);

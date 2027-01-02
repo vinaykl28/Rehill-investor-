@@ -90,6 +90,23 @@ export const config = {
     msg91AuthKey: process.env.MSG91_AUTH_KEY,
     msg91TemplateId: process.env.MSG91_TEMPLATE_ID,
   },
+
+  // WhatsApp Business Cloud API & Investor Relations Team Routing
+  whatsapp: {
+    accessToken: process.env.WHATSAPP_ACCESS_TOKEN || '',
+    phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
+    apiVersion: process.env.WHATSAPP_API_VERSION || 'v21.0',
+    teamNumbers: (process.env.WHATSAPP_TEAM_NUMBERS || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean),
+  },
+  investorRelations: {
+    teamEmails: (process.env.REDHILL_TEAM_EMAILS || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean),
+  },
 };
 
 // Security check in production
