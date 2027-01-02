@@ -32,6 +32,12 @@ import {
   getPayments,
   addPayment
 } from '../controllers/admin.controller.js';
+import {
+  getAdminMarketInsights,
+  refreshAdminMarketInsights,
+  approveAdminMarketInsights,
+  rejectAdminMarketInsights,
+} from '../controllers/marketInsights.controller.js';
 import { authenticateToken, isAdmin } from '../middlewares/auth.middleware.js';
 import { upload } from '../middlewares/upload.middleware.js';
 
@@ -87,5 +93,11 @@ router.post('/admin/upload', authenticateToken, isAdmin, upload.single('file'), 
 // Payments
 router.get('/admin/payments/:projectId/:userId', authenticateToken, isAdmin, getPayments);
 router.post('/admin/payments', authenticateToken, isAdmin, addPayment);
+
+// Locality & Market Insights (Gemini Search Grounding + Google Maps)
+router.get('/admin/market-insights', authenticateToken, isAdmin, getAdminMarketInsights);
+router.post('/admin/market-insights/refresh', authenticateToken, isAdmin, refreshAdminMarketInsights);
+router.patch('/admin/market-insights/:localityKey/approve', authenticateToken, isAdmin, approveAdminMarketInsights);
+router.patch('/admin/market-insights/:localityKey/reject', authenticateToken, isAdmin, rejectAdminMarketInsights);
 
 export default router;

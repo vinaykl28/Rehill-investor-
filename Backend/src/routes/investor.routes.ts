@@ -8,6 +8,9 @@ import {
   getNotifications,
   markNotificationsRead
 } from '../controllers/investor.controller.js';
+import {
+  getInvestorMarketInsightsHandler,
+} from '../controllers/marketInsights.controller.js';
 import { authenticateToken } from '../middlewares/auth.middleware.js';
 
 const router = Router();
@@ -20,6 +23,7 @@ router.get('/investor/ledger/:projectId', authenticateToken, getInvestorLedger);
 router.get('/investor/notifications', authenticateToken, getNotifications);
 router.patch('/investor/notifications/read', authenticateToken, markNotificationsRead);
 router.patch('/investor/notifications/:id/read', authenticateToken, markNotificationsRead);
+router.get('/investor/market-insights', authenticateToken, getInvestorMarketInsightsHandler);
 
 export default router;
 

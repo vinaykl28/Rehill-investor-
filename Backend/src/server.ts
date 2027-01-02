@@ -30,6 +30,7 @@ import config from './config/env.js';
 import { isPg, initPostgresTables } from './db.js';
 import { seedData } from './config/seed.js';
 import { processOverdueTicketReminders } from './services/ticketNotification.service.js';
+import { processWeeklyLocalityRefresh } from './services/marketInsights.service.js';
 import routes from './routes/index.js';
 
 const app = express();
@@ -119,11 +120,15 @@ async function setupDatabase() {
 }
 setupDatabase();
 
-// Hourly check for overdue Investor Relations tickets
+// Hourly check for overdue Investor Relations tickets & daily check for 7-day stale locality insights
 if (config.NODE_ENV !== 'test') {
   setInterval(() => {
     processOverdueTicketReminders().catch(() => {});
   }, 60 * 60 * 1000);
+
+  setInterval(() => {
+    processWeeklyLocalityRefresh().catch(() => {});
+  }, 24 * 60 * 60 * 1000);
 }
 
 // Root Health Check

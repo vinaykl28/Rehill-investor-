@@ -20,6 +20,7 @@ import InteractiveMap from '../components/InteractiveMap';
 import Reveal from '../components/Reveal';
 import AnimatedNumber from '../components/AnimatedNumber';
 import InvestorRelationsDesk from '../components/InvestorRelationsDesk';
+import LocalityMarketInsights from '../components/LocalityMarketInsights';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { apiFetch } from '../api/client';
 import { getAssetUrl } from '../config/env';
@@ -806,7 +807,12 @@ export default function InvestorDashboard({ user, onLogout }: InvestorDashboardP
         )}
 
         {/* ============================================================== */}
-        {/* 03 — AUDITED CAPITAL LEDGER                                    */}
+        {/* 05 — LOCALITY & MARKET INSIGHTS                                */}
+        {/* ============================================================== */}
+        <LocalityMarketInsights />
+
+        {/* ============================================================== */}
+        {/* 06 — AUDITED CAPITAL LEDGER                                    */}
         {/* ============================================================== */}
         <section id="ledger">
           <Reveal className="lux-card p-6 sm:p-8 space-y-5">

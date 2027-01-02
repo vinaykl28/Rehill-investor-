@@ -91,6 +91,15 @@ export const config = {
     msg91TemplateId: process.env.MSG91_TEMPLATE_ID,
   },
 
+  // Google Gemini (Search Grounding) & Google Maps APIs for Locality Insights
+  gemini: {
+    apiKey: process.env.GEMINI_API_KEY || '',
+    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  },
+  googleMaps: {
+    apiKey: process.env.GOOGLE_MAPS_API_KEY || '',
+  },
+
   // WhatsApp Business Cloud API & Investor Relations Team Routing
   whatsapp: {
     accessToken: process.env.WHATSAPP_ACCESS_TOKEN || '',

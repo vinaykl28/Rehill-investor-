@@ -224,6 +224,26 @@ export async function initPostgresTables() {
         is_internal INTEGER DEFAULT 0,
         created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
       );
+
+      CREATE TABLE IF NOT EXISTS locality_insights (
+        id SERIAL PRIMARY KEY,
+        locality_key VARCHAR(255) UNIQUE NOT NULL,
+        locality_name VARCHAR(255) NOT NULL,
+        city VARCHAR(120) DEFAULT 'Bengaluru',
+        latitude DOUBLE PRECISION,
+        longitude DOUBLE PRECISION,
+        formatted_address TEXT,
+        status VARCHAR(30) DEFAULT 'pending_review',
+        draft_payload TEXT,
+        approved_payload TEXT,
+        sources_json TEXT,
+        last_fetched_at TIMESTAMPTZ,
+        last_approved_at TIMESTAMPTZ,
+        approved_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        fetch_error TEXT,
+        created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      );
     `);
     console.log('✅ PostgreSQL schemas verified / initialized.');
   } finally {
@@ -403,6 +423,26 @@ function initSqliteTables() {
       attachment_name TEXT,
       is_internal INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS locality_insights (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      locality_key TEXT UNIQUE NOT NULL,
+      locality_name TEXT NOT NULL,
+      city TEXT DEFAULT 'Bengaluru',
+      latitude REAL,
+      longitude REAL,
+      formatted_address TEXT,
+      status TEXT DEFAULT 'pending_review',
+      draft_payload TEXT,
+      approved_payload TEXT,
+      sources_json TEXT,
+      last_fetched_at DATETIME,
+      last_approved_at DATETIME,
+      approved_by_user_id INTEGER,
+      fetch_error TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
   try { sqliteDb.exec('ALTER TABLE projects ADD COLUMN description TEXT'); } catch {}

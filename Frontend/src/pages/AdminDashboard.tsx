@@ -7,7 +7,7 @@ import {
   MessageCircle, Send, ArrowLeft, Pencil, Copy, Check, ExternalLink, Eye, EyeOff,
   Search, MoreHorizontal, ChevronDown, ChevronUp, ChevronRight, Wallet, MoreVertical, Hammer,
   Upload, Link as LinkIcon, X, FileVideo, IndianRupee, Shield, Mail, BookOpen,
-  PlusCircle, TrendingUp
+  PlusCircle, TrendingUp, Globe
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -32,6 +32,7 @@ import AdminManagement from '../components/admin/AdminManagement';
 import InvestmentLedger from '../components/admin/InvestmentLedger';
 import AdminQueries from '../components/admin/AdminQueries';
 import ProjectDrawer from '../components/admin/ProjectDrawer';
+import AdminMarketInsights from '../components/admin/AdminMarketInsights';
 
 // Modular Modals
 import CreateAdminModal from '../components/admin/modals/CreateAdminModal';
@@ -59,7 +60,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
   const isMarketingManager = user?.role === 'marketing_manager';
   const isSupportAgent = user?.role === 'support_agent';
 
-  const [activeView, setActiveView] = useState<'overview' | 'investors' | 'projects' | 'queries' | 'admins' | 'ledger'>('overview');
+  const [activeView, setActiveView] = useState<'overview' | 'investors' | 'projects' | 'queries' | 'admins' | 'ledger' | 'market_insights'>('overview');
   const [selectedThread, setSelectedThread] = useState<Query | null>(null);
   const [replyMessage, setReplyMessage] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
@@ -570,6 +571,7 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
         { id: 'investors', label: 'Investor Directory', icon: Users, hidden: isSiteManager || isMarketingManager || isSupportAgent },
         { id: 'ledger', label: 'Investment Ledger', icon: BookOpen, hidden: isSiteManager || isMarketingManager || isSupportAgent },
         { id: 'queries', label: 'Investor Relations', icon: MessageCircle },
+        { id: 'market_insights', label: 'Market Insights', icon: Globe, hidden: !isSuperAdmin },
         { id: 'admins', label: 'Staff & Roles', icon: Shield, hidden: !isSuperAdmin },
       ].filter(item => !item.hidden).map((item) => {
         const isActive = activeView === item.id;
@@ -900,6 +902,11 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
         {/* Queries Tab */}
         {activeView === 'queries' && (
           <AdminQueries />
+        )}
+
+        {/* Market Insights Tab (Super Admin) */}
+        {activeView === 'market_insights' && isSuperAdmin && (
+          <AdminMarketInsights />
         )}
       </div>
 

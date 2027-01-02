@@ -15,6 +15,7 @@ import Skeleton from '../components/Skeleton';
 import StatusChip from '../components/StatusChip';
 import { HelpdeskMessageMenu, HelpdeskInlineEditor } from '../components/HelpdeskMessageMenu';
 import InvestorRelationsDesk from '../components/InvestorRelationsDesk';
+import LocalityMarketInsights from '../components/LocalityMarketInsights';
 import { formatCurrency, formatDate, formatRelativeTime } from '../utils/formatters';
 import { apiFetch } from '../api/client';
 import { getAssetUrl } from '../config/env';
@@ -40,7 +41,7 @@ const SHORT_MONTH_NAMES = [
 
 export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
   const { id } = useParams<{ id: string }>();
-  const [activeTab, setActiveTab] = useState<'progress' | 'docs' | 'media' | 'queries' | 'ledger'>('progress');
+  const [activeTab, setActiveTab] = useState<'progress' | 'docs' | 'media' | 'queries' | 'ledger' | 'insights'>('progress');
   const [selectedPhotoMonth, setSelectedPhotoMonth] = useState<number | 'all'>('all');
   const [selectedPhotoYear, setSelectedPhotoYear] = useState<number | 'all'>('all');
   const [newMessage, setNewMessage] = useState('');
@@ -453,6 +454,7 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
               { id: 'ledger', label: 'Receipts', labelFull: 'Receipts & Ledger', icon: IndianRupee, count: ledgerEntries.length },
               { id: 'media', label: 'Progress Photos', labelFull: 'Progress Photos', icon: ImageIcon, count: updates.length },
               { id: 'docs', label: 'Documents', labelFull: 'Documents', icon: FileText, count: docMilestones.length + approvalMilestones.length },
+              { id: 'insights', label: 'Market', labelFull: 'Market Insights', icon: MapPin },
               { id: 'queries', label: 'Relations', labelFull: 'Investor Relations', icon: FileText },
             ].map((tab) => (
               <button
@@ -1004,6 +1006,17 @@ export default function ProjectDetail({ user, onLogout }: ProjectDetailProps) {
                 </div>
               </div>
 
+            </motion.div>
+          )}
+
+          {activeTab === 'insights' && (
+            <motion.div
+              key="insights"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+            >
+              <LocalityMarketInsights projectId={project.id} />
             </motion.div>
           )}
         </AnimatePresence>
