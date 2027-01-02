@@ -761,10 +761,6 @@ export default function Login({ onLogin }: LoginProps) {
           />
         </div>
 
-        {/* Discreet Conceptual Render attribution */}
-        <span className="absolute right-4 bottom-4 sm:right-8 sm:bottom-6 z-10 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
-          Conceptual Render
-        </span>
       </section>
 
       {/* ================================================================ */}
@@ -825,9 +821,6 @@ export default function Login({ onLogin }: LoginProps) {
                       />
                     </picture>
                   </motion.div>
-                  <span className="absolute right-4 bottom-4 text-[10px] uppercase tracking-[0.2em] text-rh-ivory/90 bg-[#0C2321]/75 px-2.5 py-1">
-                    Conceptual Render
-                  </span>
                 </div>
               </Reveal>
             </div>
